@@ -1,0 +1,1649 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widcart Dashboard — Ecommerce Catalog Manager</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brandBlue: '#1473c6',
+            sidebarBg: '#0a0a0a',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f8f8;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar styling */
+    .sidebar {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      width: 260px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #a3a3a3;
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .sidebar-link:hover {
+      color: #ffffff;
+      background-color: rgba(255,255,255,0.05);
+    }
+
+    .sidebar-link.active {
+      color: #ffffff;
+      background-color: rgba(255,255,255,0.08);
+      border-left-color: #1473c6;
+    }
+
+    .sidebar-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #525252;
+      padding: 20px 20px 8px;
+    }
+
+    /* Main content area */
+    .main-content {
+      margin-left: 260px;
+      padding: 24px 32px;
+      min-height: 100vh;
+    }
+
+    /* Card styling */
+    .dash-card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 24px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .dash-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    /* Stat card */
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 20px 24px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    /* Product card in catalog */
+    .product-card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      border-color: #b5b5b5;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .product-card img {
+      border-radius: 0;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Toggle switch */
+    .toggle-switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      background: #d4d4d4;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.active {
+      background: #1473c6;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(18px);
+    }
+
+    /* Tabs */
+    .tab-btn {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #737373;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: #111111;
+    }
+
+    .tab-btn.active {
+      color: #111111;
+      border-bottom-color: #111111;
+    }
+
+    /* Form inputs */
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 14px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      background: #ffffff;
+      transition: border-color 0.2s ease;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: #1473c6;
+      box-shadow: 0 0 0 3px rgba(20,115,198,0.1);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #525252;
+      margin-bottom: 6px;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: 999px;
+    }
+
+    /* Toast */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-visible {
+      animation: slideUpFade 0.25s ease forwards;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
+
+    /* Mobile sidebar toggle */
+    .sidebar-toggle {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 200;
+      width: 40px;
+      height: 40px;
+      background: #0a0a0a;
+      color: #ffffff;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; padding: 72px 16px 24px; }
+      .sidebar-toggle { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Sidebar Toggle -->
+  <button type="button" class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </svg>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- SIDEBAR NAVIGATION                                                    -->
+  <!-- ===================================================================== -->
+  <aside id="sidebar" class="sidebar">
+    <!-- Logo -->
+    <div class="px-5 py-5 border-b border-neutral-800">
+      <a href="#" onclick="showPage('overview'); return false;">
+        <img
+          src="https://ik.imagekit.io/nfctechnology/widcart/logo-widcart.png"
+          alt="Widcart logo"
+          class="h-12 w-auto object-contain"
+          loading="eager"
+        />
+      </a>
+    </div>
+
+    <!-- Scrollable Navigation -->
+    <div class="flex-1 overflow-y-auto py-4">
+      <div class="sidebar-section-label">Main</div>
+      <a class="sidebar-link active" data-page="overview" onclick="showPage('overview')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        </svg>
+        Overview
+      </a>
+      <a class="sidebar-link" data-page="sales" onclick="showPage('sales')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+        </svg>
+        Sales
+      </a>
+
+      <div class="sidebar-section-label">Catalog</div>
+      <a class="sidebar-link" data-page="catalog" onclick="showPage('catalog')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+        </svg>
+        Products
+      </a>
+      <a class="sidebar-link" data-page="categories" onclick="showPage('categories')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        </svg>
+        Categories
+      </a>
+      <a class="sidebar-link" data-page="giftcards" onclick="showPage('giftcards')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+        </svg>
+        Gift Cards
+      </a>
+      <a class="sidebar-link" data-page="bulkupload" onclick="showPage('bulkupload')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+        </svg>
+        Bulk Uploads
+      </a>
+
+      <div class="sidebar-section-label">Marketing</div>
+      <a class="sidebar-link" data-page="discounts" onclick="showPage('discounts')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+        </svg>
+        Discount Codes
+      </a>
+      <a class="sidebar-link" data-page="promotions" onclick="showPage('promotions')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.018-.178.038-.356.06-.533M12 12h.008v.008H12V12z" />
+        </svg>
+        Promotions
+      </a>
+
+      <div class="sidebar-section-label">Reports</div>
+      <a class="sidebar-link" data-page="reports" onclick="showPage('reports')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        </svg>
+        Reports
+      </a>
+
+      <div class="sidebar-section-label">Operations</div>
+      <a class="sidebar-link" data-page="payments" onclick="showPage('payments')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+        </svg>
+        Payments
+      </a>
+      <a class="sidebar-link" data-page="shipping" onclick="showPage('shipping')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+        </svg>
+        Shipping & Pickup
+      </a>
+
+      <div class="sidebar-section-label">Policies</div>
+      <a class="sidebar-link" data-page="policies" onclick="showPage('policies')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        </svg>
+        Policies
+      </a>
+
+      <div class="sidebar-section-label">System</div>
+      <a class="sidebar-link" data-page="settings" onclick="showPage('settings')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        Settings
+      </a>
+      <a class="sidebar-link" data-page="integrations" onclick="showPage('integrations')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25V18A2.25 2.25 0 006 20.25zm9.75-9.75H18a2.25 2.25 0 002.25-2.25V6A2.25 2.25 0 0018 3.75h-2.25A2.25 2.25 0 0013.5 6v2.25a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+        Integrations
+      </a>
+   
+
+    <!-- Account Section at Bottom -->
+
+      <div class="sidebar-section-label">Account</div>
+      <a class="sidebar-link" data-page="account" onclick="showPage('account')">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        Account
+      </a>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-[90] hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="main-content">
+
+    <!-- =================================================================== -->
+    <!-- OVERVIEW PAGE                                                       -->
+    <!-- =================================================================== -->
+    <div id="page-overview" class="page-view">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Overview</h1>
+          <p class="text-sm text-neutral-500 mt-1">Welcome back, Admin. Here's what's happening with your store.</p>
+        </div>
+        <button type="button" onclick="showToast('Data refreshed')" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800 transition-colors">
+          Refresh Data
+        </button>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="stat-card">
+          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Total Sales</p>
+          <p class="font-display text-3xl font-bold text-neutral-950">$24,580</p>
+          <p class="text-xs text-green-600 font-medium mt-2">↑ 12.5% from last month</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Page Visits</p>
+          <p class="font-display text-3xl font-bold text-neutral-950">8,429</p>
+          <p class="text-xs text-green-600 font-medium mt-2">↑ 8.2% from last month</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Products</p>
+          <p id="overviewProductCount" class="font-display text-3xl font-bold text-neutral-950">12</p>
+          <p id="overviewActiveCount" class="text-xs text-neutral-500 font-medium mt-2">12 active in catalog</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Clients</p>
+          <p class="font-display text-3xl font-bold text-neutral-950">342</p>
+          <p class="text-xs text-green-600 font-medium mt-2">↑ 5.1% new this week</p>
+        </div>
+      </div>
+
+      <!-- Analytics & Recent Activity -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Sales Chart -->
+        <div class="dash-card lg:col-span-2">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-display text-lg font-bold text-neutral-950">Sales Performance</h2>
+            <select class="text-xs border border-neutral-200 rounded-lg px-3 py-1.5 bg-white text-neutral-600">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>Last 90 days</option>
+            </select>
+          </div>
+          <div class="h-56 bg-neutral-50 rounded-lg flex items-end justify-between px-4 pb-4 gap-2">
+            <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+              <div class="w-full bg-neutral-900 rounded-t" style="height: 40%"></div>
+              <span class="text-[10px] text-neutral-400">Mon</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+              <div class="w-full bg-neutral-900 rounded-t" style="height: 55%"></div>
+              <span class="text-[10px] text-neutral-400">Tue</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+              <div class="w-full bg-neutral-900 rounded-t" style="height: 70%"></div>
+              <span class="text-[10px] text-neutral-400">Wed</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+              <div class="w-full bg-brandBlue rounded-t" style="height: 90%"></div>
+              <span class="text-[10px] text-neutral-400">Thu</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+              <div class="w-full bg-neutral-900 rounded-t" style="height: 65%"></div>
+              <span class="text-[10px] text-neutral-400">Fri</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+              <div class="w-full bg-neutral-900 rounded-t" style="height: 80%"></div>
+              <span class="text-[10px] text-neutral-400">Sat</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+              <div class="w-full bg-neutral-900 rounded-t" style="height: 50%"></div>
+              <span class="text-[10px] text-neutral-400">Sun</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-4 text-xs text-neutral-500">
+            <span>Peak: Thursday ($4,280)</span>
+            <span>Total: $24,580</span>
+          </div>
+        </div>
+
+        <!-- Recent Clients / Contacts -->
+        <div class="dash-card">
+          <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Recent Clients</h2>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center text-xs font-bold text-neutral-600">MR</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-neutral-950 truncate">Maria Rodriguez</p>
+                <p class="text-xs text-neutral-500">maria@example.com</p>
+              </div>
+              <span class="text-xs font-medium text-neutral-400">2h ago</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center text-xs font-bold text-neutral-600">JC</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-neutral-950 truncate">James Chen</p>
+                <p class="text-xs text-neutral-500">james@example.com</p>
+              </div>
+              <span class="text-xs font-medium text-neutral-400">5h ago</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center text-xs font-bold text-neutral-600">AS</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-neutral-950 truncate">Anna Schmidt</p>
+                <p class="text-xs text-neutral-500">anna@example.com</p>
+              </div>
+              <span class="text-xs font-medium text-neutral-400">8h ago</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center text-xs font-bold text-neutral-600">LP</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-neutral-950 truncate">Luis Perez</p>
+                <p class="text-xs text-neutral-500">luis@example.com</p>
+              </div>
+              <span class="text-xs font-medium text-neutral-400">1d ago</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center text-xs font-bold text-neutral-600">SK</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-neutral-950 truncate">Sarah Kim</p>
+                <p class="text-xs text-neutral-500">sarah@example.com</p>
+              </div>
+              <span class="text-xs font-medium text-neutral-400">1d ago</span>
+            </div>
+          </div>
+          <button type="button" onclick="showPage('sales')" class="mt-4 w-full text-center text-xs font-semibold text-brandBlue hover:underline">View all clients →</button>
+        </div>
+      </div>
+
+      <!-- Contact Information & Quick Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="dash-card">
+          <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Store Contact Information</h2>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+              <span class="text-neutral-600">Av. Winston Churchill 104, Piantini, Santo Domingo</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
+              <span class="text-neutral-600">+1 (809) 555-0194</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+              <span class="text-neutral-600">concierge@ateliernoir.com</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Quick Actions</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="showPage('catalog')" class="p-3 border border-neutral-200 rounded-lg text-left hover:border-neutral-400 transition-colors">
+              <p class="text-xs font-semibold text-neutral-950">View Catalog</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">Manage products</p>
+            </button>
+            <button type="button" onclick="showPage('sales')" class="p-3 border border-neutral-200 rounded-lg text-left hover:border-neutral-400 transition-colors">
+              <p class="text-xs font-semibold text-neutral-950">Recent Orders</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">View sales</p>
+            </button>
+            <button type="button" onclick="showPage('settings')" class="p-3 border border-neutral-200 rounded-lg text-left hover:border-neutral-400 transition-colors">
+              <p class="text-xs font-semibold text-neutral-950">Store Settings</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">Branding & config</p>
+            </button>
+            <button type="button" onclick="showPage('reports')" class="p-3 border border-neutral-200 rounded-lg text-left hover:border-neutral-400 transition-colors">
+              <p class="text-xs font-semibold text-neutral-950">Reports</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">Analytics & data</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SALES PAGE                                                          -->
+    <!-- =================================================================== -->
+    <div id="page-sales" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Sales</h1>
+          <p class="text-sm text-neutral-500 mt-1">Manage orders, abandoned carts, clients, and reviews.</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex items-center gap-2 border-b border-neutral-200 mb-6">
+        <button type="button" class="tab-btn active" onclick="switchSalesTab('orders', this)">Orders</button>
+        <button type="button" class="tab-btn" onclick="switchSalesTab('abandoned', this)">Abandoned Carts</button>
+        <button type="button" class="tab-btn" onclick="switchSalesTab('clients', this)">Clients</button>
+        <button type="button" class="tab-btn" onclick="switchSalesTab('reviews', this)">Reviews</button>
+      </div>
+
+      <!-- Orders Tab -->
+      <div id="sales-tab-orders" class="sales-tab">
+        <div class="dash-card">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-lg font-bold text-neutral-950">Recent Orders</h2>
+            <span class="text-xs text-neutral-500">42 orders this month</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-neutral-200 text-left">
+                  <th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Order</th>
+                  <th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Customer</th>
+                  <th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Date</th>
+                  <th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Total</th>
+                  <th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-100">
+                <tr><td class="py-3 font-medium text-neutral-950">#ORD-1042</td><td class="py-3 text-neutral-600">Maria Rodriguez</td><td class="py-3 text-neutral-500">Jun 12, 2026</td><td class="py-3 font-semibold text-neutral-950">$185.00</td><td class="py-3"><span class="badge bg-green-100 text-green-700">Completed</span></td></tr>
+                <tr><td class="py-3 font-medium text-neutral-950">#ORD-1041</td><td class="py-3 text-neutral-600">James Chen</td><td class="py-3 text-neutral-500">Jun 11, 2026</td><td class="py-3 font-semibold text-neutral-950">$398.00</td><td class="py-3"><span class="badge bg-blue-100 text-blue-700">Shipped</span></td></tr>
+                <tr><td class="py-3 font-medium text-neutral-950">#ORD-1040</td><td class="py-3 text-neutral-600">Anna Schmidt</td><td class="py-3 text-neutral-500">Jun 10, 2026</td><td class="py-3 font-semibold text-neutral-950">$142.00</td><td class="py-3"><span class="badge bg-yellow-100 text-yellow-700">Processing</span></td></tr>
+                <tr><td class="py-3 font-medium text-neutral-950">#ORD-1039</td><td class="py-3 text-neutral-600">Luis Perez</td><td class="py-3 text-neutral-500">Jun 9, 2026</td><td class="py-3 font-semibold text-neutral-950">$279.00</td><td class="py-3"><span class="badge bg-green-100 text-green-700">Completed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abandoned Carts Tab -->
+      <div id="sales-tab-abandoned" class="sales-tab hidden">
+        <div class="dash-card">
+          <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Abandoned Carts</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+              <div>
+                <p class="text-sm font-medium text-neutral-950">mike@example.com</p>
+                <p class="text-xs text-neutral-500">Solis Matte Table Lamp × 1</p>
+              </div>
+              <span class="text-sm font-semibold text-neutral-950">$185.00</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+              <div>
+                <p class="text-sm font-medium text-neutral-950">lisa@example.com</p>
+                <p class="text-xs text-neutral-500">Monolith Wireless Speaker × 1</p>
+              </div>
+              <span class="text-sm font-semibold text-neutral-950">$320.00</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <div>
+                <p class="text-sm font-medium text-neutral-950">carlos@example.com</p>
+                <p class="text-xs text-neutral-500">Kuro Stoneware Vase × 2</p>
+              </div>
+              <span class="text-sm font-semibold text-neutral-950">$156.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clients Tab -->
+      <div id="sales-tab-clients" class="sales-tab hidden">
+        <div class="dash-card">
+          <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Registered Clients</h2>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 py-2">
+              <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center text-xs font-bold text-neutral-600">MR</div>
+              <div class="flex-1"><p class="text-sm font-semibold text-neutral-950">Maria Rodriguez</p><p class="text-xs text-neutral-500">maria@example.com</p></div>
+              <span class="text-xs text-neutral-400">3 orders</span>
+            </div>
+            <div class="flex items-center gap-3 py-2">
+              <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center text-xs font-bold text-neutral-600">JC</div>
+              <div class="flex-1"><p class="text-sm font-semibold text-neutral-950">James Chen</p><p class="text-xs text-neutral-500">james@example.com</p></div>
+              <span class="text-xs text-neutral-400">5 orders</span>
+            </div>
+            <div class="flex items-center gap-3 py-2">
+              <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center text-xs font-bold text-neutral-600">AS</div>
+              <div class="flex-1"><p class="text-sm font-semibold text-neutral-950">Anna Schmidt</p><p class="text-xs text-neutral-500">anna@example.com</p></div>
+              <span class="text-xs text-neutral-400">1 order</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Tab -->
+      <div id="sales-tab-reviews" class="sales-tab hidden">
+        <div class="dash-card">
+          <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Product Reviews</h2>
+          <div class="space-y-4">
+            <div class="border-b border-neutral-100 pb-4">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-yellow-400">★★★★★</span>
+                <span class="text-xs text-neutral-500">Maria R. — Solis Matte Table Lamp</span>
+              </div>
+              <p class="text-sm text-neutral-600">"Beautiful build quality. The dimmer is smooth and the light is perfect for evening reading."</p>
+            </div>
+            <div class="border-b border-neutral-100 pb-4">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-yellow-400">★★★★☆</span>
+                <span class="text-xs text-neutral-500">James C. — Monolith Wireless Speaker</span>
+              </div>
+              <p class="text-sm text-neutral-600">"Impressive sound for the size. Bluetooth pairing is instant. Would love a travel case included."</p>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-yellow-400">★★★★★</span>
+                <span class="text-xs text-neutral-500">Anna S. — Kuro Stoneware Vase</span>
+              </div>
+              <p class="text-sm text-neutral-600">"The texture is exactly as described. Looks stunning with dried botanicals."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CATALOG (PRODUCTS) PAGE                                             -->
+    <!-- =================================================================== -->
+    <div id="page-catalog" class="page-view hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Products</h1>
+          <p class="text-sm text-neutral-500 mt-1">Manage your catalog items. Click a product to edit.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="openNewProductModal()" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800 transition-colors">
+            + Add Product
+          </button>
+        </div>
+      </div>
+
+      <!-- Catalog Banner (optional main banner) -->
+      <div class="relative overflow-hidden rounded-xl bg-neutral-950 text-white mb-8 border border-neutral-800">
+        <img
+          src="https://ik.imagekit.io/nfctechnology/products/main-banner.webp"
+          alt="Catalog banner"
+          class="absolute inset-0 w-full h-full object-cover opacity-40"
+        />
+        <div class="relative z-10 px-8 py-10">
+          <span class="inline-block px-3 py-1 mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] bg-white/15 backdrop-blur-sm rounded-full">Season 2026</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">Architectural Objects for Modern Living</h2>
+          <p class="text-sm text-neutral-300 max-w-lg">Browse the curated collection below. Use filters to narrow by price, color, or category.</p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <select id="filterCategory" class="form-input !w-auto text-xs" onchange="applyCatalogFilters()">
+          <option value="all">All Categories</option>
+          <option value="Lighting">Lighting</option>
+          <option value="Ceramics">Ceramics</option>
+          <option value="Audio & Tech">Audio & Tech</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+        <select id="filterPrice" class="form-input !w-auto text-xs" onchange="applyCatalogFilters()">
+          <option value="all">All Prices</option>
+          <option value="under100">Under $100</option>
+          <option value="100to200">$100 – $200</option>
+          <option value="over200">Over $200</option>
+        </select>
+        <select id="filterStatus" class="form-input !w-auto text-xs" onchange="applyCatalogFilters()">
+          <option value="all">All Statuses</option>
+          <option value="active">Active Only</option>
+          <option value="hidden">Hidden Only</option>
+        </select>
+        <button type="button" onclick="resetCatalogFilters()" class="px-4 py-2 border border-neutral-300 text-neutral-700 text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-100 transition-colors">
+          Reset
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Product Edit / Create Modal -->
+      <div id="productEditModal" class="fixed inset-0 z-[500] hidden bg-black/60 backdrop-blur-sm flex items-start justify-center pt-10 px-4 overflow-y-auto" onclick="if(event.target === this) closeProductEdit()">
+        <div class="bg-white rounded-xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-neutral-200 mb-10">
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-4 mb-6">
+            <h2 id="productEditTitle" class="font-display text-lg font-bold text-black">Edit Product</h2>
+            <button type="button" onclick="closeProductEdit()" aria-label="Close" class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="sm:col-span-2">
+              <label class="form-label">Title</label>
+              <input id="editTitle" class="form-input" type="text" placeholder="Product title" />
+            </div>
+            <div>
+              <label class="form-label">Tags</label>
+              <input id="editTags" class="form-input" type="text" placeholder="e.g., lamp, lighting, modern" />
+            </div>
+            <div>
+              <label class="form-label">Product Reference Number</label>
+              <input id="editRef" class="form-input" type="text" placeholder="e.g., WID-001" oninput="updateEmbedCode()" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="form-label">Short Description</label>
+              <input id="editShortDesc" class="form-input" type="text" placeholder="Brief description" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="form-label">Description</label>
+              <textarea id="editDesc" class="form-input" rows="3" placeholder="Full product description"></textarea>
+            </div>
+            <div>
+              <label class="form-label">Regular Price ($)</label>
+              <input id="editPrice" class="form-input" type="number" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <label class="form-label">Sales Price (optional, $)</label>
+              <input id="editSalePrice" class="form-input" type="number" step="0.01" placeholder="Leave blank if no sale" />
+            </div>
+            <div>
+              <label class="form-label">Quantity in Inventory</label>
+              <input id="editQty" class="form-input" type="number" placeholder="Unlimited" />
+            </div>
+            <div>
+              <label class="form-label">Product Weight (kg)</label>
+              <input id="editWeight" class="form-input" type="number" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <label class="form-label">Product Category</label>
+              <select id="editCategory" class="form-input">
+                <option value="Lighting">Lighting</option>
+                <option value="Ceramics">Ceramics</option>
+                <option value="Audio & Tech">Audio & Tech</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between sm:col-span-2 pt-2">
+              <span class="text-sm font-medium text-neutral-700">Activate (show on catalog)</span>
+              <div id="editActiveToggle" class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+            </div>
+
+            <!-- Variations -->
+            <div class="sm:col-span-2 border-t border-neutral-200 pt-5">
+              <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-700 mb-3">Variations</h3>
+              <div id="variationsContainer" class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <input class="form-input flex-1" placeholder="Color / Size (e.g., Matte Black)" value="Matte Black" />
+                  <input class="form-input w-28" type="number" placeholder="Qty" value="12" />
+                  <button type="button" class="text-neutral-400 hover:text-black text-xs px-2" onclick="this.parentElement.remove()">✕</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input class="form-input flex-1" placeholder="Color / Size (e.g., Brushed Silver)" value="Brushed Silver" />
+                  <input class="form-input w-28" type="number" placeholder="Qty" value="8" />
+                  <button type="button" class="text-neutral-400 hover:text-black text-xs px-2" onclick="this.parentElement.remove()">✕</button>
+                </div>
+              </div>
+              <button type="button" class="mt-3 text-xs font-semibold text-brandBlue hover:underline" onclick="addVariationRow()">+ Add Variation</button>
+            </div>
+
+            <!-- Tax Options -->
+            <div class="sm:col-span-2 border-t border-neutral-200 pt-5">
+              <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-700 mb-3">Tax Options</h3>
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-2 text-xs bg-neutral-100 px-3 py-1.5 rounded-lg cursor-pointer">
+                  <input type="checkbox" class="accent-brandBlue" checked /> Sales Tax (18%)
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs bg-neutral-100 px-3 py-1.5 rounded-lg cursor-pointer">
+                  <input type="checkbox" class="accent-brandBlue" /> VAT (10%)
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs bg-neutral-100 px-3 py-1.5 rounded-lg cursor-pointer">
+                  <input type="checkbox" class="accent-brandBlue" /> Import Duty (5%)
+                </label>
+              </div>
+            </div>
+
+            <!-- SEO -->
+            <div class="sm:col-span-2 border-t border-neutral-200 pt-5">
+              <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-700 mb-3">SEO</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="form-label">Meta Title</label>
+                  <input class="form-input" placeholder="Meta title" />
+                </div>
+                <div>
+                  <label class="form-label">Meta Description</label>
+                  <input class="form-input" placeholder="Meta description" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="form-label">Keywords</label>
+                  <input class="form-input" placeholder="keyword1, keyword2, keyword3" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="sm:col-span-2 border-t border-neutral-200 pt-5">
+              <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-700 mb-3">Related Products</h3>
+              <select class="form-input">
+                <option>Default (any product)</option>
+                <option>Custom selection…</option>
+              </select>
+            </div>
+
+            <!-- Embed script -->
+            <div class="sm:col-span-2 border-t border-neutral-200 pt-5">
+              <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-700 mb-3">Embed Product</h3>
+              <p class="text-xs text-neutral-500 mb-2">Paste this script into any webpage to embed the product with a floating cart and checkout experience.</p>
+              <div class="flex items-center gap-2">
+                <input id="editEmbedCode" class="form-input text-xs font-mono" readonly value="&lt;script src=&quot;https://widcart.com/embed.js?product=WID-001&quot;&gt;&lt;/script&gt;" />
+                <button type="button" onclick="copyEmbedCode()" class="px-3 py-2 bg-neutral-900 text-white text-xs font-semibold rounded-lg hover:bg-neutral-700 shrink-0">Copy</button>
+              </div>
+            </div>
+
+            <!-- Reviews collection -->
+            <div class="sm:col-span-2 border-t border-neutral-200 pt-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-700">Collect Reviews</h3>
+                <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+              </div>
+              <p class="text-xs text-neutral-500">Show reviews at the bottom of the product page with a button to add new reviews (5-star rating and text).</p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex items-center justify-end gap-3 border-t border-neutral-200 pt-5">
+            <button type="button" onclick="closeProductEdit()" class="px-5 py-2.5 border border-neutral-300 text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-50">Cancel</button>
+            <button type="button" onclick="saveProductEdit()" class="px-5 py-2.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800">Save Product</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CATEGORIES PAGE                                                     -->
+    <!-- =================================================================== -->
+    <div id="page-categories" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Categories</h1>
+          <p class="text-sm text-neutral-500 mt-1">Organize your products into collections.</p>
+        </div>
+        <button type="button" onclick="showToast('Category added')" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800">+ Add Category</button>
+      </div>
+      <div class="dash-card">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+            <div><p class="text-sm font-semibold text-neutral-950">Lighting</p><p class="text-xs text-neutral-500">3 products</p></div>
+            <div class="flex items-center gap-2"><button type="button" class="text-xs text-neutral-500 hover:text-black">Edit</button><button type="button" class="text-xs text-red-500 hover:text-red-700">Delete</button></div>
+          </div>
+          <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+            <div><p class="text-sm font-semibold text-neutral-950">Ceramics</p><p class="text-xs text-neutral-500">3 products</p></div>
+            <div class="flex items-center gap-2"><button type="button" class="text-xs text-neutral-500 hover:text-black">Edit</button><button type="button" class="text-xs text-red-500 hover:text-red-700">Delete</button></div>
+          </div>
+          <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+            <div><p class="text-sm font-semibold text-neutral-950">Audio & Tech</p><p class="text-xs text-neutral-500">3 products</p></div>
+            <div class="flex items-center gap-2"><button type="button" class="text-xs text-neutral-500 hover:text-black">Edit</button><button type="button" class="text-xs text-red-500 hover:text-red-700">Delete</button></div>
+          </div>
+          <div class="flex items-center justify-between py-3">
+            <div><p class="text-sm font-semibold text-neutral-950">Accessories</p><p class="text-xs text-neutral-500">3 products</p></div>
+            <div class="flex items-center gap-2"><button type="button" class="text-xs text-neutral-500 hover:text-black">Edit</button><button type="button" class="text-xs text-red-500 hover:text-red-700">Delete</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GIFT CARDS PAGE                                                     -->
+    <!-- =================================================================== -->
+    <div id="page-giftcards" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Gift Cards</h1>
+          <p class="text-sm text-neutral-500 mt-1">Manage digital gift cards.</p>
+        </div>
+        <button type="button" onclick="showToast('Gift card created')" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800">+ Create Gift Card</button>
+      </div>
+      <div class="dash-card">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-neutral-200 text-left"><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Code</th><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Value</th><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Status</th></tr></thead>
+          <tbody class="divide-y divide-neutral-100">
+            <tr><td class="py-3 font-medium text-neutral-950">GC-2026-001</td><td class="py-3 text-neutral-600">$100.00</td><td class="py-3"><span class="badge bg-green-100 text-green-700">Active</span></td></tr>
+            <tr><td class="py-3 font-medium text-neutral-950">GC-2026-002</td><td class="py-3 text-neutral-600">$250.00</td><td class="py-3"><span class="badge bg-green-100 text-green-700">Active</span></td></tr>
+            <tr><td class="py-3 font-medium text-neutral-950">GC-2026-003</td><td class="py-3 text-neutral-600">$50.00</td><td class="py-3"><span class="badge bg-neutral-200 text-neutral-600">Used</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BULK UPLOADS PAGE                                                   -->
+    <!-- =================================================================== -->
+    <div id="page-bulkupload" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Bulk Uploads</h1>
+          <p class="text-sm text-neutral-500 mt-1">Import products via CSV.</p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="border-2 border-dashed border-neutral-300 rounded-xl p-12 text-center">
+          <svg class="w-10 h-10 text-neutral-400 mx-auto mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+          <p class="text-sm font-medium text-neutral-700 mb-1">Drag and drop your CSV file here</p>
+          <p class="text-xs text-neutral-500 mb-4">or click to browse</p>
+          <button type="button" onclick="showToast('File selected (demo)')" class="px-5 py-2.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800">Select File</button>
+        </div>
+        <div class="mt-4 text-center">
+          <button type="button" onclick="showToast('Sample CSV downloaded')" class="text-xs font-semibold text-brandBlue hover:underline">Download sample CSV template</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- DISCOUNT CODES PAGE                                                 -->
+    <!-- =================================================================== -->
+    <div id="page-discounts" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Discount Codes</h1>
+          <p class="text-sm text-neutral-500 mt-1">Create and manage promotional codes.</p>
+        </div>
+        <button type="button" onclick="showToast('Discount code added')" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800">+ New Code</button>
+      </div>
+      <div class="dash-card">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-neutral-200 text-left"><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Code</th><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Discount</th><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Status</th></tr></thead>
+          <tbody class="divide-y divide-neutral-100">
+            <tr><td class="py-3 font-medium text-neutral-950">WELCOME10</td><td class="py-3 text-neutral-600">10% off</td><td class="py-3"><span class="badge bg-green-100 text-green-700">Active</span></td></tr>
+            <tr><td class="py-3 font-medium text-neutral-950">SUMMER20</td><td class="py-3 text-neutral-600">20% off</td><td class="py-3"><span class="badge bg-green-100 text-green-700">Active</span></td></tr>
+            <tr><td class="py-3 font-medium text-neutral-950">FREESHIP</td><td class="py-3 text-neutral-600">Free shipping</td><td class="py-3"><span class="badge bg-neutral-200 text-neutral-600">Expired</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PROMOTIONS PAGE                                                     -->
+    <!-- =================================================================== -->
+    <div id="page-promotions" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Promotions</h1>
+          <p class="text-sm text-neutral-500 mt-1">Active marketing campaigns.</p>
+        </div>
+        <button type="button" onclick="showToast('Promotion added')" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800">+ New Promotion</button>
+      </div>
+      <div class="dash-card">
+        <div class="space-y-4">
+          <div class="border border-neutral-200 rounded-lg p-4">
+            <div class="flex items-center justify-between mb-2"><p class="text-sm font-semibold text-neutral-950">Summer Sale 2026</p><span class="badge bg-green-100 text-green-700">Active</span></div>
+            <p class="text-xs text-neutral-500">15% off all lighting. Ends July 31, 2026.</p>
+          </div>
+          <div class="border border-neutral-200 rounded-lg p-4">
+            <div class="flex items-center justify-between mb-2"><p class="text-sm font-semibold text-neutral-950">Free Shipping Weekend</p><span class="badge bg-yellow-100 text-yellow-700">Scheduled</span></div>
+            <p class="text-xs text-neutral-500">Free standard shipping on all orders. Starts June 20, 2026.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- REPORTS PAGE                                                        -->
+    <!-- =================================================================== -->
+    <div id="page-reports" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Reports</h1>
+          <p class="text-sm text-neutral-500 mt-1">Visitors, interactions, conversions, orders, and income.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="stat-card"><p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Visitors</p><p class="font-display text-3xl font-bold text-neutral-950">8,429</p><p class="text-xs text-neutral-500 mt-2">Last 30 days</p></div>
+        <div class="stat-card"><p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Interactions</p><p class="font-display text-3xl font-bold text-neutral-950">24,891</p><p class="text-xs text-neutral-500 mt-2">Page views & clicks</p></div>
+        <div class="stat-card"><p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Conversions</p><p class="font-display text-3xl font-bold text-neutral-950">3.2%</p><p class="text-xs text-neutral-500 mt-2">Visitors who purchased</p></div>
+        <div class="stat-card"><p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Income</p><p class="font-display text-3xl font-bold text-neutral-950">$24,580</p><p class="text-xs text-green-600 font-medium mt-2">↑ 12.5%</p></div>
+      </div>
+      <div class="dash-card">
+        <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Detailed Breakdown</h2>
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-neutral-200 text-left"><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Metric</th><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Value</th><th class="pb-3 text-xs font-semibold uppercase tracking-wider text-neutral-400">Change</th></tr></thead>
+          <tbody class="divide-y divide-neutral-100">
+            <tr><td class="py-3 text-neutral-700">Total Visits</td><td class="py-3 font-semibold text-neutral-950">8,429</td><td class="py-3 text-green-600">+8.2%</td></tr>
+            <tr><td class="py-3 text-neutral-700">Unique Visitors</td><td class="py-3 font-semibold text-neutral-950">5,102</td><td class="py-3 text-green-600">+5.1%</td></tr>
+            <tr><td class="py-3 text-neutral-700">Page Views</td><td class="py-3 font-semibold text-neutral-950">24,891</td><td class="py-3 text-green-600">+11.4%</td></tr>
+            <tr><td class="py-3 text-neutral-700">Add to Cart Rate</td><td class="py-3 font-semibold text-neutral-950">12.8%</td><td class="py-3 text-green-600">+2.3%</td></tr>
+            <tr><td class="py-3 text-neutral-700">Conversion Rate</td><td class="py-3 font-semibold text-neutral-950">3.2%</td><td class="py-3 text-green-600">+0.4%</td></tr>
+            <tr><td class="py-3 text-neutral-700">Average Order Value</td><td class="py-3 font-semibold text-neutral-950">$185.42</td><td class="py-3 text-green-600">+3.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAYMENTS PAGE                                                       -->
+    <!-- =================================================================== -->
+    <div id="page-payments" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Payments</h1>
+          <p class="text-sm text-neutral-500 mt-1">Configure payment gateways and view transaction history.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="dash-card">
+          <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Payment Gateways</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+              <div class="flex items-center gap-3"><span class="text-sm font-semibold text-neutral-950">Visa</span><span class="badge bg-green-100 text-green-700">Active</span></div>
+              <button type="button" onclick="showToast('Visa settings opened')" class="text-xs font-semibold text-brandBlue">Configure</button>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+              <div class="flex items-center gap-3"><span class="text-sm font-semibold text-neutral-950">Mastercard</span><span class="badge bg-green-100 text-green-700">Active</span></div>
+              <button type="button" onclick="showToast('Mastercard settings opened')" class="text-xs font-semibold text-brandBlue">Configure</button>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-3"><span class="text-sm font-semibold text-neutral-950">AZUL</span><span class="badge bg-green-100 text-green-700">Active</span></div>
+              <button type="button" onclick="showToast('AZUL settings opened')" class="text-xs font-semibold text-brandBlue">Configure</button>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Recent Transactions</h2>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between py-2 border-b border-neutral-100"><span class="text-neutral-600">#TXN-8842</span><span class="font-semibold text-neutral-950">$185.00</span></div>
+            <div class="flex items-center justify-between py-2 border-b border-neutral-100"><span class="text-neutral-600">#TXN-8841</span><span class="font-semibold text-neutral-950">$398.00</span></div>
+            <div class="flex items-center justify-between py-2"><span class="text-neutral-600">#TXN-8840</span><span class="font-semibold text-neutral-950">$142.00</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SHIPPING & PICKUP PAGE                                              -->
+    <!-- =================================================================== -->
+    <div id="page-shipping" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Shipping & Pickup</h1>
+          <p class="text-sm text-neutral-500 mt-1">Configure delivery methods and pickup options.</p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Shipping Methods</h2>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+            <div><p class="text-sm font-semibold text-neutral-950">Standard Shipping</p><p class="text-xs text-neutral-500">3-5 business days · $8.00</p></div>
+            <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+          </div>
+          <div class="flex items-center justify-between py-3 border-b border-neutral-100">
+            <div><p class="text-sm font-semibold text-neutral-950">Express Shipping</p><p class="text-xs text-neutral-500">1-2 business days · $18.00</p></div>
+            <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+          </div>
+          <div class="flex items-center justify-between py-3">
+            <div><p class="text-sm font-semibold text-neutral-950">Store Pickup</p><p class="text-xs text-neutral-500">Free · Ready in 2 hours</p></div>
+            <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- POLICIES PAGE                                                       -->
+    <!-- =================================================================== -->
+    <div id="page-policies" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Policies</h1>
+          <p class="text-sm text-neutral-500 mt-1">Legal and store policies.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Terms & Conditions</h3><p class="text-xs text-neutral-500 mb-3">Last updated: June 1, 2026</p><button type="button" onclick="showToast('Editing Terms & Conditions')" class="text-xs font-semibold text-brandBlue">Edit Policy</button></div>
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Privacy Policy</h3><p class="text-xs text-neutral-500 mb-3">Last updated: June 1, 2026</p><button type="button" onclick="showToast('Editing Privacy Policy')" class="text-xs font-semibold text-brandBlue">Edit Policy</button></div>
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Return Policy</h3><p class="text-xs text-neutral-500 mb-3">Last updated: May 15, 2026</p><button type="button" onclick="showToast('Editing Return Policy')" class="text-xs font-semibold text-brandBlue">Edit Policy</button></div>
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Refund Policy</h3><p class="text-xs text-neutral-500 mb-3">Last updated: May 15, 2026</p><button type="button" onclick="showToast('Editing Refund Policy')" class="text-xs font-semibold text-brandBlue">Edit Policy</button></div>
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Security Policy</h3><p class="text-xs text-neutral-500 mb-3">Last updated: June 1, 2026</p><button type="button" onclick="showToast('Editing Security Policy')" class="text-xs font-semibold text-brandBlue">Edit Policy</button></div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SETTINGS PAGE                                                       -->
+    <!-- =================================================================== -->
+    <div id="page-settings" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Settings</h1>
+          <p class="text-sm text-neutral-500 mt-1">Branding, store configuration, and more.</p>
+        </div>
+      </div>
+
+      <div class="dash-card mb-6">
+        <h2 class="font-display text-lg font-bold text-neutral-950 mb-4">Branding</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="form-label">Logo</label>
+            <div class="flex items-center gap-3">
+              <img src="https://ik.imagekit.io/nfctechnology/widcart/logo-widcart.png" alt="Current logo" class="h-10 w-auto bg-black border border-neutral-200 rounded p-1.5" />
+              <button type="button" onclick="showToast('Logo upload dialog opened')" class="px-3 py-1.5 border border-neutral-300 text-xs font-semibold rounded-lg hover:bg-neutral-50">Upload New</button>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Primary Color</label>
+            <div class="flex items-center gap-2">
+              <input id="brandColorPicker" type="color" value="#1473c6" oninput="document.getElementById('brandColorHex').value = this.value" class="w-10 h-10 rounded border border-neutral-300 cursor-pointer" />
+              <input id="brandColorHex" type="text" value="#1473c6" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value)) document.getElementById('brandColorPicker').value = this.value" class="form-input !w-28 text-xs font-mono" />
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Font Family</label>
+            <select class="form-input"><option>Inter (default)</option><option>Plus Jakarta Sans</option><option>System UI</option></select>
+          </div>
+          <div>
+            <label class="form-label">Domain Name</label>
+            <input class="form-input" value="ateliernoir.widcart.com" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="form-label">Main Banner</label>
+            <div class="flex items-center gap-3">
+              <img src="https://ik.imagekit.io/nfctechnology/products/main-banner.webp" alt="Current banner" class="h-14 w-auto object-cover border border-neutral-200 rounded" />
+              <button type="button" onclick="showToast('Banner upload dialog opened')" class="px-3 py-1.5 border border-neutral-300 text-xs font-semibold rounded-lg hover:bg-neutral-50">Change Banner</button>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Email SMTP</label>
+            <input class="form-input" placeholder="smtp.example.com" value="smtp.widcart.com" />
+          </div>
+          <div>
+            <label class="form-label">Taxes</label>
+            <select class="form-input"><option>Sales Tax (18%)</option><option>VAT (10%)</option><option>No tax</option></select>
+          </div>
+          <div>
+            <label class="form-label">Store Language(s)</label>
+            <select class="form-input"><option>English</option><option>Spanish</option><option>French</option><option>English + Spanish</option></select>
+          </div>
+          <div>
+            <label class="form-label">Address</label>
+            <input class="form-input" value="Av. Winston Churchill 104, Piantini, Santo Domingo" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="form-label">Social Media Profiles</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <input class="form-input text-xs" placeholder="Instagram URL" />
+              <input class="form-input text-xs" placeholder="Facebook URL" />
+              <input class="form-input text-xs" placeholder="X / Twitter URL" />
+              <input class="form-input text-xs" placeholder="LinkedIn URL" />
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="showToast('Branding settings saved')" class="px-5 py-2.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- INTEGRATIONS PAGE                                                   -->
+    <!-- =================================================================== -->
+    <div id="page-integrations" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Integrations</h1>
+          <p class="text-sm text-neutral-500 mt-1">Connect third-party services.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="dash-card flex items-center justify-between"><div><p class="text-sm font-semibold text-neutral-950">Stripe</p><p class="text-xs text-neutral-500">Payment processing</p></div><button type="button" onclick="showToast('Stripe connected')" class="px-3 py-1.5 bg-black text-white text-xs font-semibold rounded-lg">Connect</button></div>
+        <div class="dash-card flex items-center justify-between"><div><p class="text-sm font-semibold text-neutral-950">Mailchimp</p><p class="text-xs text-neutral-500">Email marketing</p></div><button type="button" onclick="showToast('Mailchimp connected')" class="px-3 py-1.5 bg-black text-white text-xs font-semibold rounded-lg">Connect</button></div>
+        <div class="dash-card flex items-center justify-between"><div><p class="text-sm font-semibold text-neutral-950">Google Analytics</p><p class="text-xs text-neutral-500">Traffic analytics</p></div><button type="button" onclick="showToast('Google Analytics connected')" class="px-3 py-1.5 bg-black text-white text-xs font-semibold rounded-lg">Connect</button></div>
+        <div class="dash-card flex items-center justify-between"><div><p class="text-sm font-semibold text-neutral-950">AZUL</p><p class="text-xs text-neutral-500">Dominican payment gateway</p></div><button type="button" onclick="showToast('AZUL connected')" class="px-3 py-1.5 bg-black text-white text-xs font-semibold rounded-lg">Connect</button></div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ACCOUNT PAGE                                                        -->
+    <!-- =================================================================== -->
+    <div id="page-account" class="page-view hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="font-display text-2xl font-bold text-neutral-950">Account</h1>
+          <p class="text-sm text-neutral-500 mt-1">Dashboard language, payments, invoices, plans, and support.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Dashboard Language</h3><select class="form-input"><option>English</option><option>Spanish</option><option>French</option></select></div>
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Registered Payments</h3><p class="text-xs text-neutral-500">Visa ending in 4242, Mastercard ending in 8888</p><button type="button" class="text-xs font-semibold text-brandBlue mt-2">Manage</button></div>
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Invoices</h3><p class="text-xs text-neutral-500">Last invoice: June 1, 2026 — $29.00</p><button type="button" class="text-xs font-semibold text-brandBlue mt-2">View All</button></div>
+        <div class="dash-card"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Plans</h3><p class="text-xs text-neutral-500">Current plan: Pro — $29/month</p><button type="button" class="text-xs font-semibold text-brandBlue mt-2">Upgrade</button></div>
+        <div class="dash-card md:col-span-2"><h3 class="font-display text-base font-bold text-neutral-950 mb-2">Support</h3><p class="text-xs text-neutral-500">Need help? Contact our support team.</p><button type="button" onclick="showToast('Support ticket created')" class="mt-2 px-4 py-2 bg-black text-white text-xs font-semibold rounded-lg">Open Ticket</button></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[990] hidden bg-black text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl border border-neutral-800">
+    Action completed
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // PRODUCT DATA (price = current selling price, originalPrice = regular price if on sale)
+    // -----------------------------------------------------------------------
+    const PRODUCTS = [
+      { id: 1, name: "Solis Matte Table Lamp", category: "Lighting", price: 185.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Sculptural anodized aluminum lamp with warm dimmable LED diffuser.", active: true, ref: "WID-001" },
+      { id: 2, name: "Kuro Stoneware Vase", category: "Ceramics", price: 78.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Hand-thrown volcanic clay vessel with raw unglazed exterior.", active: true, ref: "WID-002" },
+      { id: 3, name: "Monolith Wireless Speaker", category: "Audio & Tech", price: 320.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Precision-milled acoustic enclosure with 360° studio-grade sound.", active: true, ref: "WID-003" },
+      { id: 4, name: "Noma Espresso Cup Set", category: "Ceramics", price: 64.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Set of two double-walled porcelain espresso cups with saucers.", active: true, ref: "WID-004" },
+      { id: 5, name: "Arc Minimalist Desk Clock", category: "Accessories", price: 96.00, originalPrice: 120.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Silent sweep quartz movement housed in brushed steel.", active: true, ref: "WID-005" },
+      { id: 6, name: "Vesper Pendant Light", category: "Lighting", price: 245.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Architectural spun-metal pendant with warm brass interior.", active: true, ref: "WID-006" },
+      { id: 7, name: "Aura Ceramic Diffuser", category: "Ceramics", price: 112.00, originalPrice: 135.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Ultrasonic essential oil diffuser with matte porcelain sleeve.", active: true, ref: "WID-007" },
+      { id: 8, name: "Kanso Leather Valet Tray", category: "Accessories", price: 88.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Vegetable-tanned full-grain leather catchall for daily essentials.", active: true, ref: "WID-008" },
+      { id: 9, name: "Studio Over-Ear Headphones", category: "Audio & Tech", price: 279.00, originalPrice: 349.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Active noise-canceling headphones with memory-foam lambskin earcups.", active: true, ref: "WID-009" },
+      { id: 10, name: "Lumen Portable Lantern", category: "Lighting", price: 142.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Cordless indoor/outdoor rechargeable LED lantern with handle.", active: true, ref: "WID-010" },
+      { id: 11, name: "Tactile Desk Mat — Wool Felt", category: "Accessories", price: 58.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Merino wool felt desk pad for acoustic dampening and warmth.", active: true, ref: "WID-011" },
+      { id: 12, name: "Dock 01 Wireless Charger", category: "Audio & Tech", price: 118.00, originalPrice: 148.00, image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917", shortDesc: "Weighted concrete and anodized aluminum 15W MagSafe charging pad.", active: true, ref: "WID-012" }
+    ];
+
+    // -----------------------------------------------------------------------
+    // NAVIGATION
+    // -----------------------------------------------------------------------
+    function showPage(pageId) {
+      document.querySelectorAll(".page-view").forEach(el => el.classList.add("hidden"));
+
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".sidebar-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.page === pageId);
+      });
+
+      if (window.innerWidth <= 1024) {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("sidebarOverlay").classList.add("hidden");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (pageId === "catalog") {
+        applyCatalogFilters();
+      }
+      if (pageId === "overview") {
+        updateOverviewStats();
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("hidden");
+    }
+
+    function updateOverviewStats() {
+      const totalEl = document.getElementById("overviewProductCount");
+      const activeEl = document.getElementById("overviewActiveCount");
+      const activeCount = PRODUCTS.filter(p => p.active).length;
+      if (totalEl) totalEl.textContent = PRODUCTS.length;
+      if (activeEl) activeEl.textContent = `${activeCount} active in catalog`;
+    }
+
+    // -----------------------------------------------------------------------
+    // CATALOG GRID RENDERING & FILTERS
+    // -----------------------------------------------------------------------
+    function applyCatalogFilters() {
+      const category = document.getElementById("filterCategory")?.value || "all";
+      const priceRange = document.getElementById("filterPrice")?.value || "all";
+      const status = document.getElementById("filterStatus")?.value || "all";
+
+      let filtered = [...PRODUCTS];
+
+      if (category !== "all") {
+        filtered = filtered.filter(p => p.category === category);
+      }
+
+      if (priceRange === "under100") {
+        filtered = filtered.filter(p => p.price < 100);
+      } else if (priceRange === "100to200") {
+        filtered = filtered.filter(p => p.price >= 100 && p.price <= 200);
+      } else if (priceRange === "over200") {
+        filtered = filtered.filter(p => p.price > 200);
+      }
+
+      if (status === "active") {
+        filtered = filtered.filter(p => p.active);
+      } else if (status === "hidden") {
+        filtered = filtered.filter(p => !p.active);
+      }
+
+      renderCatalogGrid(filtered);
+    }
+
+    function resetCatalogFilters() {
+      document.getElementById("filterCategory").value = "all";
+      document.getElementById("filterPrice").value = "all";
+      document.getElementById("filterStatus").value = "all";
+      applyCatalogFilters();
+    }
+
+    function renderCatalogGrid(items = PRODUCTS) {
+      const grid = document.getElementById("catalogGrid");
+      if (!grid) return;
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-white border border-neutral-200 rounded-xl">
+            <p class="text-sm font-semibold text-neutral-900">No products match these filters</p>
+            <button type="button" onclick="resetCatalogFilters()" class="mt-3 text-xs font-semibold text-brandBlue hover:underline">Reset filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => {
+        const badgeText = !p.active ? "HIDDEN" : (p.originalPrice ? "SALE" : "ACTIVE");
+        const badgeClass = !p.active ? "bg-neutral-500 text-white" : (p.originalPrice ? "bg-red-600 text-white" : "bg-black text-white");
+
+        return `
+          <article class="product-card group cursor-pointer flex flex-col justify-between overflow-hidden ${!p.active ? 'opacity-65' : ''}" onclick="openProductEdit(${p.id})">
+            <div>
+              <div class="relative aspect-[4/4] bg-neutral-100 overflow-hidden">
+                <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x600/f3f4f6/111111?text=${encodeURIComponent(p.name)}'" class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-0 px-3 py-1 text-[10px] font-bold uppercase tracking-widest ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="p-4 sm:p-5">
+                <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-1">${p.category}</p>
+                <h3 class="font-display text-base font-semibold text-neutral-950 group-hover:underline underline-offset-4 mb-1.5">${p.name}</h3>
+                <p class="text-xs sm:text-sm text-neutral-500 line-clamp-2 leading-relaxed">${p.shortDesc}</p>
+              </div>
+            </div>
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between border-t border-neutral-100">
+              <div class="flex items-baseline gap-2">
+                <span class="text-base font-bold text-neutral-950">$${p.price.toFixed(2)}</span>
+                ${p.originalPrice ? `<span class="text-xs font-medium text-neutral-400 line-through">$${p.originalPrice.toFixed(2)}</span>` : ""}
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 group-hover:text-black transition-colors">Edit →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // PRODUCT EDIT / CREATE MODAL
+    // -----------------------------------------------------------------------
+    let editingProductId = null;
+
+    function openNewProductModal() {
+      editingProductId = null;
+      const nextNum = String(PRODUCTS.length + 1).padStart(3, "0");
+
+      document.getElementById("productEditTitle").textContent = "Add New Product";
+      document.getElementById("editTitle").value = "";
+      document.getElementById("editTags").value = "";
+      document.getElementById("editRef").value = `WID-${nextNum}`;
+      document.getElementById("editShortDesc").value = "";
+      document.getElementById("editDesc").value = "";
+      document.getElementById("editPrice").value = "";
+      document.getElementById("editSalePrice").value = "";
+      document.getElementById("editQty").value = "";
+      document.getElementById("editWeight").value = "";
+      document.getElementById("editCategory").value = "Lighting";
+      document.getElementById("editActiveToggle").classList.add("active");
+
+      updateEmbedCode();
+      document.getElementById("productEditModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openProductEdit(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      editingProductId = productId;
+      document.getElementById("productEditTitle").textContent = "Edit: " + product.name;
+      document.getElementById("editTitle").value = product.name;
+      document.getElementById("editTags").value = product.tags || (product.category.toLowerCase() + ", " + product.name.toLowerCase().split(" ").slice(0, 2).join(", "));
+      document.getElementById("editRef").value = product.ref || "";
+      document.getElementById("editShortDesc").value = product.shortDesc;
+      document.getElementById("editDesc").value = product.fullDesc || product.shortDesc;
+
+      // Correctly map regular price vs sale price
+      if (product.originalPrice) {
+        document.getElementById("editPrice").value = product.originalPrice;
+        document.getElementById("editSalePrice").value = product.price;
+      } else {
+        document.getElementById("editPrice").value = product.price;
+        document.getElementById("editSalePrice").value = "";
+      }
+
+      document.getElementById("editQty").value = product.qty || "";
+      document.getElementById("editWeight").value = product.weight || "0.8";
+      document.getElementById("editCategory").value = product.category;
+      document.getElementById("editActiveToggle").classList.toggle("active", product.active);
+
+      updateEmbedCode();
+      document.getElementById("productEditModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductEdit() {
+      document.getElementById("productEditModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function saveProductEdit() {
+      const title = document.getElementById("editTitle").value.trim();
+      if (!title) {
+        showToast("Please enter a product title");
+        return;
+      }
+
+      const regularPrice = parseFloat(document.getElementById("editPrice").value) || 0;
+      const salePriceVal = parseFloat(document.getElementById("editSalePrice").value);
+      const hasSale = !isNaN(salePriceVal) && salePriceVal > 0 && salePriceVal < regularPrice;
+
+      const updatedFields = {
+        name: title,
+        tags: document.getElementById("editTags").value.trim(),
+        ref: document.getElementById("editRef").value.trim(),
+        shortDesc: document.getElementById("editShortDesc").value.trim(),
+        fullDesc: document.getElementById("editDesc").value.trim(),
+        category: document.getElementById("editCategory").value,
+        price: hasSale ? salePriceVal : regularPrice,
+        originalPrice: hasSale ? regularPrice : undefined,
+        qty: document.getElementById("editQty").value,
+        weight: document.getElementById("editWeight").value,
+        active: document.getElementById("editActiveToggle").classList.contains("active")
+      };
+
+      if (editingProductId) {
+        const product = PRODUCTS.find(p => p.id === editingProductId);
+        if (product) Object.assign(product, updatedFields);
+        showToast("Product updated");
+      } else {
+        const newId = PRODUCTS.length ? Math.max(...PRODUCTS.map(p => p.id)) + 1 : 1;
+        PRODUCTS.unshift({
+          id: newId,
+          image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+          ...updatedFields
+        });
+        showToast("Product created");
+      }
+
+      applyCatalogFilters();
+      updateOverviewStats();
+      closeProductEdit();
+    }
+
+    function addVariationRow() {
+      const container = document.getElementById("variationsContainer");
+      const row = document.createElement("div");
+      row.className = "flex items-center gap-3";
+      row.innerHTML = `
+        <input class="form-input flex-1" placeholder="Color / Size (e.g., Warm Sand)" />
+        <input class="form-input w-28" type="number" placeholder="Qty" />
+        <button type="button" class="text-neutral-400 hover:text-black text-xs px-2" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function updateEmbedCode() {
+      const ref = document.getElementById("editRef").value.trim() || "WID-001";
+      const embedInput = document.getElementById("editEmbedCode");
+      if (embedInput) {
+        embedInput.value = `<script src="https://widcart.com/embed.js?product=${encodeURIComponent(ref)}"><` + `/script>`;
+      }
+    }
+
+    function copyEmbedCode() {
+      const embedInput = document.getElementById("editEmbedCode");
+      if (!embedInput) return;
+      navigator.clipboard.writeText(embedInput.value)
+        .then(() => showToast("Embed script copied to clipboard"))
+        .catch(() => {
+          embedInput.select();
+          document.execCommand("copy");
+          showToast("Embed script copied");
+        });
+    }
+
+    // -----------------------------------------------------------------------
+    // SALES TABS
+    // -----------------------------------------------------------------------
+    function switchSalesTab(tabId, btn) {
+      document.querySelectorAll(".sales-tab").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById("sales-tab-" + tabId);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    // -----------------------------------------------------------------------
+    // TOAST
+    // -----------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("toast-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("toast-visible");
+      }, 2800);
+    }
+
+    // -----------------------------------------------------------------------
+    // INITIALIZE ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      showPage("overview");
+    });
+
+    // Close modals on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProductEdit();
+      }
+    });
+  </script>
+
+</body>
+</html>
