@@ -8010,7 +8010,442 @@ document.addEventListener('keydown', (e) => {
 
 
 
+    // -----------------------------------------------------------------------
+    // PROMOTIONS & UPSELLS / BUMPS — COMPLETE DEMO SCRIPT
+    // -----------------------------------------------------------------------
+    let STORE_PROMOTIONS = [
+      {
+        id: "prm-1",
+        name: "Summer Sale 2026",
+        type: "categories",
+        format: "percent",
+        value: 15,
+        target: "All Lighting",
+        startDate: "2026-06-01",
+        endDate: "2026-07-31",
+        status: "Active"
+      },
+      {
+        id: "prm-2",
+        name: "Free Shipping Weekend",
+        type: "free_shipping",
+        format: "fixed",
+        value: 0,
+        target: "Standard Shipping",
+        startDate: "2026-06-20",
+        endDate: "2026-06-22",
+        status: "Scheduled"
+      }
+    ];
 
+    let STORE_UPSELLS = [
+      {
+        id: "ups-1",
+        productName: "Tarjeta de Contacto NFC - PVC Premium - Color Blanco",
+        header: "¡La segunda tarjeta a mitad de precio!",
+        description: "Agrega una segunda tarjeta personalizada con 50% de descuento.",
+        cta: "Yes, I want this!",
+        flow: "inline_bump",
+        preEnabled: false,
+        allProducts: true,
+        specificTriggers: "",
+        discountType: "percent",
+        discountAmount: 50,
+        countdown: 300,
+        yes: 2,
+        no: 1,
+        revenue: 95.0,
+        live: false,
+        thumb: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917"
+      },
+      {
+        id: "ups-2",
+        productName: "Mini Llaveros NFC",
+        header: "Mini Llavero NFC",
+        description: "Lleva tu perfil digital siempre contigo en tus llaves.",
+        cta: "Yes, I want this!",
+        flow: "inline_bump",
+        preEnabled: true,
+        allProducts: true,
+        specificTriggers: "",
+        discountType: "percent",
+        discountAmount: 20,
+        countdown: 300,
+        yes: 1,
+        no: 9,
+        revenue: 0.0,
+        live: true,
+        thumb: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917"
+      },
+      {
+        id: "ups-3",
+        productName: "Traducción de Perfil de Contacto",
+        header: "Aprovecha este ADD-ON y traduce tu perfil en 2 idiomas 🚀",
+        description: "Perfil bilingüe en Español e Inglés listo para clientes internacionales.",
+        cta: "Agregar Traducción",
+        flow: "popup_bump",
+        preEnabled: false,
+        allProducts: true,
+        specificTriggers: "",
+        discountType: "fixed",
+        discountAmount: 10,
+        countdown: 180,
+        yes: 0,
+        no: 14,
+        revenue: 0.0,
+        live: true,
+        thumb: "https://placehold.co/100x100/111111/eab308?text=文A"
+      }
+    ];
+
+    let editingUpsellId = null;
+
+    function switchPromoTab(tabName, btnEl) {
+      document.querySelectorAll("#page-promotions .promo-tab").forEach((el) => el.classList.add("hidden"));
+      document.getElementById(`promo-tab-${tabName}`)?.classList.remove("hidden");
+
+      document.querySelectorAll("#page-promotions .promo-tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    /* ---------------- Promotions List & 3-Step Wizard ---------------- */
+    function renderPromotionsList() {
+      const container = document.getElementById("promotionsListContainer");
+      const countEl = document.getElementById("promotionsCountLabel");
+      if (!container) return;
+
+      if (countEl) countEl.textContent = `${STORE_PROMOTIONS.length} promotion${STORE_PROMOTIONS.length === 1 ? "" : "s"}`;
+
+      if (STORE_PROMOTIONS.length === 0) {
+        container.innerHTML = `<p class="py-8 text-center text-xs text-neutral-400">No promotions created yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = STORE_PROMOTIONS.map((p) => {
+        const badgeClass =
+          p.status === "Active"
+            ? "bg-emerald-100 text-emerald-700"
+            : p.status === "Scheduled"
+            ? "bg-amber-100 text-amber-700"
+            : "bg-neutral-200 text-neutral-600";
+        const valueLabel =
+          p.type === "free_shipping"
+            ? "Free Shipping"
+            : p.format === "percent"
+            ? `${p.value}% off`
+            : `$${Number(p.value).toFixed(2)} off`;
+
+        return `
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <p class="text-sm font-bold text-neutral-950">${p.name}</p>
+                <span class="badge ${badgeClass}">${p.status}</span>
+              </div>
+              <p class="text-xs text-neutral-500 mt-1">
+                <span class="font-semibold text-[#fe5602]">${valueLabel}</span> · ${p.target}
+                ${p.endDate ? ` · Ends ${p.endDate}` : " · Until deactivated"}
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" onclick="togglePromotionStatus('${p.id}')" class="text-xs font-semibold text-[#fe5602] hover:underline">
+                ${p.status === "Active" ? "Pause" : "Activate"}
+              </button>
+              <button type="button" onclick="deletePromotion('${p.id}')" class="text-xs font-semibold text-red-500 hover:text-red-700 hover:underline">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function togglePromotionStatus(id) {
+      const p = STORE_PROMOTIONS.find((x) => x.id === id);
+      if (!p) return;
+      p.status = p.status === "Active" ? "Paused" : "Active";
+      renderPromotionsList();
+      if (typeof showToast === "function") showToast(`Promotion "${p.name}" is now ${p.status}`);
+    }
+
+    function deletePromotion(id) {
+      STORE_PROMOTIONS = STORE_PROMOTIONS.filter((x) => x.id !== id);
+      renderPromotionsList();
+      if (typeof showToast === "function") showToast("Promotion deleted");
+    }
+
+    function openPromotionWizard() {
+      document.getElementById("promoWizName").value = "";
+      document.getElementById("promoWizValue").value = "15";
+      document.getElementById("promoWizTarget").value = "";
+      document.getElementById("promoWizStart").value = new Date().toISOString().split("T")[0];
+      document.getElementById("promoWizEnd").value = "";
+      document.getElementById("promoWizMinOrder").value = "";
+      goToPromoStep(1);
+      updatePromoSummary();
+
+      const modal = document.getElementById("createPromotionModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closePromotionWizard() {
+      const modal = document.getElementById("createPromotionModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function goToPromoStep(step) {
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`promoStep${n}Body`)?.classList.toggle("hidden", n !== step);
+        const badge = document.getElementById(`promoStep${n}Badge`);
+        if (badge) {
+          if (n === step) {
+            badge.textContent = "Active";
+            badge.className = "text-xs font-bold text-[#fe5602]";
+          } else if (n < step) {
+            badge.textContent = "✓ Done";
+            badge.className = "text-xs font-semibold text-emerald-600";
+          } else {
+            badge.textContent = "Pending";
+            badge.className = "text-xs font-semibold text-neutral-400";
+          }
+        }
+      });
+    }
+
+    function updatePromoSummary() {
+      const type = document.querySelector('input[name="promoType"]:checked')?.value || "products";
+      const headingMap = {
+        products: "Discount on products",
+        categories: "Discount on categories",
+        cart_total: "Discount on cart total",
+        free_shipping: "Free shipping offer"
+      };
+      const name = document.getElementById("promoWizName")?.value.trim() || "To be defined";
+      const format = document.getElementById("promoWizFormat")?.value || "percent";
+      const val = document.getElementById("promoWizValue")?.value || "0";
+      const target = document.getElementById("promoWizTarget")?.value.trim() || "To be defined";
+      const end = document.getElementById("promoWizEnd")?.value;
+
+      document.getElementById("promoSummaryHeading").textContent = headingMap[type];
+      document.getElementById("promoSummaryName").textContent = name;
+      document.getElementById("promoSummaryValue").textContent =
+        type === "free_shipping" ? "Free Shipping" : format === "percent" ? `${val}% off` : `$${Number(val).toFixed(2)} off`;
+      document.getElementById("promoSummaryTarget").textContent = target;
+      document.getElementById("promoSummaryDates").textContent = end ? `Until ${end}` : "Until deactivated";
+    }
+
+    function saveNewPromotion() {
+      const type = document.querySelector('input[name="promoType"]:checked')?.value || "products";
+      const name = document.getElementById("promoWizName").value.trim() || "Untitled Promotion";
+      const format = document.getElementById("promoWizFormat").value;
+      const value = parseFloat(document.getElementById("promoWizValue").value) || 0;
+      const target = document.getElementById("promoWizTarget").value.trim() || "All Store Products";
+      const startDate = document.getElementById("promoWizStart").value;
+      const endDate = document.getElementById("promoWizEnd").value;
+
+      STORE_PROMOTIONS.unshift({
+        id: "prm-" + Date.now(),
+        name,
+        type,
+        format,
+        value,
+        target,
+        startDate,
+        endDate,
+        status: "Active"
+      });
+
+      renderPromotionsList();
+      closePromotionWizard();
+      if (typeof showToast === "function") showToast(`Promotion "${name}" created`);
+    }
+
+    /* ---------------- Upsells & Bumps Table & Modal ---------------- */
+    function renderUpsellsTable() {
+      const tbody = document.getElementById("upsellsTableBody");
+      if (!tbody) return;
+
+      if (STORE_UPSELLS.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-neutral-400">No upsells or bump offers yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = STORE_UPSELLS.map((u) => {
+        const totalViews = u.yes + u.no;
+        const conv = totalViews > 0 ? ((u.yes / totalViews) * 100).toFixed(2) : "0.00";
+        const preBadge = u.preEnabled
+          ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-orange-50 text-[#fe5602] border border-orange-200 text-[10px] font-semibold">Pre-enabled at checkout</span>`
+          : "";
+
+        return `
+          <tr class="hover:bg-neutral-50/70 transition-colors">
+            <td class="py-4 px-5">
+              <div class="flex items-center gap-3.5">
+                <img src="${u.thumb}" alt="${u.productName}" class="w-12 h-12 rounded-lg object-cover border border-neutral-200 bg-neutral-100 shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-neutral-950 truncate">${u.productName}</p>
+                  <p class="text-xs text-neutral-500 truncate">"${u.header}"</p>
+                  ${preBadge}
+                </div>
+              </div>
+            </td>
+            <td class="py-4 px-4 text-center text-xs font-semibold text-neutral-700">${u.yes}/${u.no}</td>
+            <td class="py-4 px-4 text-center text-xs font-semibold text-neutral-700">${conv}%</td>
+            <td class="py-4 px-4 text-center text-sm font-bold text-neutral-950">$${u.revenue.toFixed(2)}</td>
+            <td class="py-4 px-4">
+              <div class="flex justify-center">
+                <div class="toggle-switch ${u.live ? "active" : ""}" onclick="toggleUpsellLive('${u.id}')"></div>
+              </div>
+            </td>
+            <td class="py-4 px-5 text-right whitespace-nowrap">
+              <div class="inline-flex items-center border border-neutral-200 rounded-lg overflow-hidden bg-white">
+                <button type="button" onclick="openUpsellModal('${u.id}')" class="px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-[#fe5602] transition-colors">
+                  ✎ Edit
+                </button>
+                <button type="button" onclick="deleteUpsell('${u.id}')" aria-label="Delete upsell" class="px-2.5 py-1.5 text-xs text-neutral-400 hover:text-red-600 hover:bg-red-50 border-l border-neutral-200 transition-colors">
+                  🗑
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function toggleUpsellLive(id) {
+      const u = STORE_UPSELLS.find((x) => x.id === id);
+      if (!u) return;
+      u.live = !u.live;
+      renderUpsellsTable();
+      if (typeof showToast === "function") showToast(`${u.productName} is now ${u.live ? "Live" : "Paused"}`);
+    }
+
+    function deleteUpsell(id) {
+      STORE_UPSELLS = STORE_UPSELLS.filter((x) => x.id !== id);
+      renderUpsellsTable();
+      if (typeof showToast === "function") showToast("Upsell deleted");
+    }
+
+    function populateUpsellProductDropdown(selectedName = "") {
+      const select = document.getElementById("upsellProductSelect");
+      if (!select) return;
+      const names = [...new Set([...PRODUCTS.map((p) => p.name), ...STORE_UPSELLS.map((u) => u.productName)])];
+      select.innerHTML =
+        `<option value="">— Select a product —</option>` +
+        names.map((n) => `<option value="${n}" ${n === selectedName ? "selected" : ""}>${n}</option>`).join("");
+    }
+
+    function toggleUpsellAllProducts() {
+      const toggle = document.getElementById("upsellAllProductsToggle");
+      toggle.classList.toggle("active");
+      const isAll = toggle.classList.contains("active");
+      document.getElementById("upsellSpecificTriggers").classList.toggle("hidden", isAll);
+      document.getElementById("upsellTriggerBadge").textContent = isAll ? "All products" : "Specific products";
+    }
+
+    function openUpsellModal(id = null) {
+      editingUpsellId = id;
+      const u = id ? STORE_UPSELLS.find((x) => x.id === id) : null;
+
+      populateUpsellProductDropdown(u ? u.productName : "");
+
+      document.getElementById("upsellModalTitle").textContent = u ? `Edit Upsell` : "Add New Upsell";
+      document.getElementById("upsellSubmitBtn").textContent = u ? "Save Upsell" : "Add Upsell";
+      document.getElementById("upsellGoLiveToggle").classList.toggle("active", u ? u.live : true);
+      document.getElementById("upsellAllProductsToggle").classList.toggle("active", u ? u.allProducts : true);
+      document.getElementById("upsellSpecificTriggers").classList.toggle("hidden", u ? u.allProducts : true);
+      document.getElementById("upsellSpecificTriggers").value = u ? u.specificTriggers : "";
+      document.getElementById("upsellTriggerBadge").textContent = (u ? u.allProducts : true) ? "All products" : "Specific products";
+
+      document.getElementById("upsellHeaderInput").value = u ? u.header : "";
+      document.getElementById("upsellDescInput").value = u ? u.description : "";
+      document.getElementById("upsellCtaInput").value = u ? u.cta : "Yes, I want this!";
+      document.getElementById("upsellFlowSelect").value = u ? u.flow : "inline_bump";
+      document.getElementById("upsellPreEnableToggle").classList.toggle("active", u ? u.preEnabled : false);
+      document.getElementById("upsellDiscountType").value = u ? u.discountType : "percent";
+      document.getElementById("upsellDiscountAmount").value = u ? u.discountAmount : 20;
+      document.getElementById("upsellCountdown").value = u ? u.countdown : 300;
+
+      const modal = document.getElementById("upsellModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeUpsellModal() {
+      const modal = document.getElementById("upsellModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleUpsellSubmit(event) {
+      event.preventDefault();
+      const productName = document.getElementById("upsellProductSelect").value;
+      if (!productName) {
+        if (typeof showToast === "function") showToast("Please select a product to upsell");
+        return;
+      }
+
+      const matchedProduct = PRODUCTS.find((p) => p.name === productName);
+      const payload = {
+        productName,
+        header: document.getElementById("upsellHeaderInput").value.trim(),
+        description: document.getElementById("upsellDescInput").value.trim(),
+        cta: document.getElementById("upsellCtaInput").value.trim() || "Yes, I want this!",
+        flow: document.getElementById("upsellFlowSelect").value,
+        preEnabled: document.getElementById("upsellPreEnableToggle").classList.contains("active"),
+        allProducts: document.getElementById("upsellAllProductsToggle").classList.contains("active"),
+        specificTriggers: document.getElementById("upsellSpecificTriggers").value.trim(),
+        discountType: document.getElementById("upsellDiscountType").value,
+        discountAmount: parseFloat(document.getElementById("upsellDiscountAmount").value) || 0,
+        countdown: parseInt(document.getElementById("upsellCountdown").value, 10) || 0,
+        live: document.getElementById("upsellGoLiveToggle").classList.contains("active"),
+        thumb: matchedProduct?.image || "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917"
+      };
+
+      if (editingUpsellId) {
+        const existing = STORE_UPSELLS.find((x) => x.id === editingUpsellId);
+        if (existing) Object.assign(existing, payload);
+        if (typeof showToast === "function") showToast("Upsell updated");
+      } else {
+        STORE_UPSELLS.unshift({
+          id: "ups-" + Date.now(),
+          yes: 0,
+          no: 0,
+          revenue: 0.0,
+          ...payload
+        });
+        if (typeof showToast === "function") showToast("New upsell created");
+      }
+
+      renderUpsellsTable();
+      closeUpsellModal();
+      switchPromoTab("upsells", document.querySelectorAll("#page-promotions .promo-tab-btn")[1]);
+    }
+
+    /* ---------------- Init & Escape Key ---------------- */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPromotionsList();
+      renderUpsellsTable();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePromotionWizard();
+        closeUpsellModal();
+      }
+    });
+
+
+
+
+
+
+
+    
 
 
 
