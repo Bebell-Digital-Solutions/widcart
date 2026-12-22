@@ -3,25 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Widcart | Widget Cart</title>
+  <title>ATELIER NOIR — Modern Lifestyle & Design Catalog</title>
 
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-
-  
-<!-- === FAVICON & APP ICONS === -->
-<link rel="icon" type="image/x-icon" href="https://ik.imagekit.io/nfctechnology/widcart/widcart-3d.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://ik.imagekit.io/nfctechnology/widcart/widcart-3d.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://ik.imagekit.io/nfctechnology/widcart/widcart-3d.png">
-<link rel="icon" type="image/png" sizes="16x16" href="https://ik.imagekit.io/nfctechnology/widcart/widcart-3d.png">
-
-
-
-
-  
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -103,6 +90,8 @@
       line-height: 1;
       box-shadow: 0 2px 6px rgba(20, 115, 198, 0.35);
     }
+    
+    
 
     /* Frosted Glass Contact Overlay */
     .frosted-overlay {
@@ -1093,6 +1082,10 @@
           <button type="button" onclick="openPolicyModal('terms')" class="hover:text-white transition-colors">Terms & Conditions</button>
           <button type="button" onclick="openPolicyModal('shipping')" class="hover:text-white transition-colors">Shipping & Returns</button>
           <button type="button" onclick="openPolicyModal('cookies')" class="hover:text-white transition-colors">Cookie Policy</button>
+          
+          <button type="button" onclick="openPolicyModal('security')" class="hover:text-white transition-colors">Security</button>
+          
+          
         </div>
 
         <p class="text-neutral-400">
@@ -1162,7 +1155,7 @@
 
 
   <!-- ===================================================================== -->
-  <!-- POLICY MODAL (Privacy, Terms, Shipping, Cookies)                      -->
+  <!-- POLICY MODAL (Privacy, Terms, Shipping, Cookies, security)                      -->
   <!-- ===================================================================== -->
   <div id="policyModal" class="fixed inset-0 z-[970] hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closePolicyModal()">
     <div class="bg-white rounded-xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-neutral-200">
@@ -1780,7 +1773,15 @@
       cookies: {
         title: "Cookie Policy",
         body: `<p>We use essential cookies to keep your shopping bag active and remember your preferences. You can manage or disable cookies at any time through your browser settings.</p>`
-      }
+      },
+      security: {
+  title: "Security Policies",
+  body: `<h4>WEBSITE</h4>
+<p>We take all reasonable measures and precautions to protect your personal information and follow industry best practices to ensure that your information is not used improperly, altered, or destroyed.</p>
+<p>We encrypt your credit card information using Secure Sockets Layer (SSL) technology and store it with AES-256 encryption. We also follow all PCI-DSS requirements.</p>
+<h4>PAYMENTS</h4>
+<p>The payment methods used by THE COMPANY are third-party services. These third-party services (AZUL) comply with all security and encryption standards to keep your information secure. They will only use the information necessary to complete the required process. We also recommend reading the Privacy Policies of these providers to better understand how they handle the information provided.</p>`
+}
     };
 
     function openPolicyModal(key) {
