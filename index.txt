@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATELIER NOIR — Modern Lifestyle & Design Catalog</title>
+  <title>Widcart | Modern Cart Widget</title>
 
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,6 +12,7 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  
   <script>
     tailwind.config = {
       theme: {
@@ -324,6 +325,13 @@
     </div>
   </div>
 
+
+
+
+
+
+  
+
   <!-- ===================================================================== -->
   <!-- MAIN CATALOG VIEW                                                     -->
   <!-- ===================================================================== -->
@@ -334,7 +342,7 @@
     <!-- 3. FLOATING MAIN BANNER (Rounded Corners, Outer Margin, No Border)  -->
     <!-- =================================================================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
-      <div class="relative overflow-hidden rounded-2xl border-0 shadow-xl bg-neutral-950 text-white min-h-[380px] sm:min-h-[440px] flex items-center">
+      <div class="relative overflow-hidden border-0 shadow-xl bg-neutral-950 text-white min-h-[380px] sm:min-h-[440px] flex items-center">
         <!-- Background Image -->
         <img
           src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=80"
