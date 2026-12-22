@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER NOIR — Modern Lifestyle & Design Catalog</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brandBlue: '#1473c6',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom refinements for floating buttons, frosted glass, and smooth animations */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    /* Floating Cart & Search Buttons (matching reference design) */
+    .floating-action-stack {
+      position: fixed;
+      top: 90px;
+      right: 24px;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .floating-circle-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .floating-circle-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+    }
+
+    .floating-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .cart-count-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 9999px;
+      background-color: #1473c6;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(20, 115, 198, 0.35);
+    }
+
+    /* Frosted Glass Contact Overlay */
+    .frosted-overlay {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    
+    
+    
+    
+    /* Category Cards: straight corners + subtle hover border */
+.category-card {
+  border-radius: 0 !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.category-card:hover {
+  border-color: #b5b5b5;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+    
+    
+    
+
+    /* Product Card Strict Straight Corners & Light Border */
+    .product-card {
+      border-radius: 0 !important;
+      border: 1px solid #e5e5e5;
+      background-color: #ffffff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .product-card:hover {
+      border-color: #b5b5b5;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .product-card img {
+      border-radius: 0 !important;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Slide-over drawer transitions */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .toast-visible {
+      animation: slideUpFade 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVIGATION BAR (Solid Black Background #000000)                -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black text-white border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Left: Brand Logo -->
+<a href="#top" onclick="showCatalogView()" class="flex items-center gap-2.5 group focus:outline-none">
+  <img
+    src="https://ik.imagekit.io/nfctechnology/widcart/logo-widcart.png"
+    alt="Widcart logo"
+    class="h-10 w-auto object-contain transition-opacity group-hover:opacity-80"
+    loading="eager"
+  />
+</a>
+
+      <!-- Center: Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-neutral-300">
+        <a href="#catalog" onclick="navigateToSection('catalog')" class="hover:text-white transition-colors">Catalog</a>
+        <a href="#about" onclick="navigateToSection('about')" class="hover:text-white transition-colors">About Us</a>
+        <a href="#location" onclick="navigateToSection('location')" class="hover:text-white transition-colors">Location</a>
+        <a href="#contact" onclick="navigateToSection('location')" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right: Circular Icon Containers (Call, Email, Location) + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <!-- Call -->
+        <a
+          href="tel:+18095550194"
+          title="Call Us: +1 (809) 555-0194"
+          aria-label="Call Us"
+          class="w-9 h-9 rounded-full border border-neutral-700 bg-neutral-900 hover:bg-white hover:text-black hover:border-white flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+        </a>
+
+        <!-- Email -->
+        <a
+          href="mailto:concierge@ateliernoir.com"
+          title="Email Us: concierge@ateliernoir.com"
+          aria-label="Email Us"
+          class="w-9 h-9 rounded-full border border-neutral-700 bg-neutral-900 hover:bg-white hover:text-black hover:border-white flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+        </a>
+
+        <!-- Location -->
+        <a
+          href="#location"
+          onclick="navigateToSection('location')"
+          title="Visit Flagship Boutique"
+          aria-label="Location"
+          class="w-9 h-9 rounded-full border border-neutral-700 bg-neutral-900 hover:bg-white hover:text-black hover:border-white flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          class="md:hidden ml-1 w-9 h-9 rounded-full border border-neutral-700 flex items-center justify-center hover:bg-neutral-800 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-black border-t border-neutral-800 px-6 py-4 space-y-3 text-sm font-medium text-neutral-300">
+      <a href="#catalog" onclick="navigateToSection('catalog'); toggleMobileMenu(false)" class="block py-1.5 hover:text-white">Catalog</a>
+      <a href="#about" onclick="navigateToSection('about'); toggleMobileMenu(false)" class="block py-1.5 hover:text-white">About Us</a>
+      <a href="#location" onclick="navigateToSection('location'); toggleMobileMenu(false)" class="block py-1.5 hover:text-white">Location</a>
+      <a href="#contact" onclick="navigateToSection('location'); toggleMobileMenu(false)" class="block py-1.5 hover:text-white">Contact</a>
+    </div>
+  </header>
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- 2. FLOATING CART & SEARCH BUTTONS (Top Right — Matching Reference)    -->
+  <!-- ===================================================================== -->
+  <div class="floating-action-stack" aria-label="Quick Actions">
+    <!-- Top Button: Shopping Bag / Cart -->
+    <button
+      id="floatingCartBtn"
+      type="button"
+      onclick="openCartDrawer()"
+      aria-label="Open Shopping Cart"
+      title="Shopping Cart"
+      class="floating-circle-btn"
+    >
+      <!-- Clean black outline shopping bag SVG -->
+      <svg width="28" height="28" viewBox="0 0 24 24"
+     fill="none"
+     stroke="#111111"
+     stroke-width="1.8"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+  <path
+    d="M16 10
+       C16 12.209 14.209 14 12 14
+       C9.791 14 8 12.209 8 10
+       M3 6H21
+       L18 2H6
+       L3 6
+       V20
+       C3 21.105 3.895 22 5 22
+       H19
+       C20.105 22 21 21.105 21 20
+       V6"
+    transform="translate(3 3) scale(0.75)"
+  />
+
+</svg>
+      
+      <!-- Blue circular badge -->
+      <span id="cartBadgeCount" class="cart-count-badge">1</span>
+    </button>
+
+    <!-- Bottom Button: Search -->
+    <button
+      id="floatingSearchBtn"
+      type="button"
+      onclick="openSearchOverlay()"
+      aria-label="Search Products"
+      title="Search Catalog"
+      class="floating-circle-btn"
+    >
+      <!-- Clean black outline magnifying glass SVG -->
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="20" y1="20" x2="16.2" y2="16.2" />
+      </svg>
+    </button>
+  </div>
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- SEARCH OVERLAY BAR                                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="searchOverlay"
+    class="fixed inset-0 z-[950] hidden bg-black/50 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
+    onclick="if(event.target === this) closeSearchOverlay()"
+  >
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-5 sm:p-6 border border-neutral-200">
+      <div class="flex items-center gap-3 border-b border-neutral-200 pb-3">
+        <svg class="w-5 h-5 text-neutral-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search by product name, category, or tag (e.g., Lamp, Ceramic, NEW)..."
+          class="w-full text-sm sm:text-base text-neutral-900 placeholder-neutral-400 focus:outline-none"
+          oninput="handleSearchInput(this.value)"
+        />
+        <button
+          type="button"
+          onclick="clearSearch()"
+          id="clearSearchBtn"
+          class="hidden text-xs font-medium text-neutral-500 hover:text-black px-2 py-1"
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          onclick="closeSearchOverlay()"
+          aria-label="Close Search"
+          class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-600"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="mt-3 flex items-center justify-between text-xs text-neutral-500">
+        <span id="searchStatusText">Showing all 12 products</span>
+        <button type="button" onclick="closeSearchOverlay(); navigateToSection('catalog');" class="font-medium text-black hover:underline">
+          View Results →
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CATALOG VIEW                                                     -->
+  <!-- ===================================================================== -->
+  <main id="catalogMainView" class="pt-16">
+    <div id="top"></div>
+
+    <!-- =================================================================== -->
+    <!-- 3. FLOATING MAIN BANNER (Rounded Corners, Outer Margin, No Border)  -->
+    <!-- =================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
+      <div class="relative overflow-hidden border-0 shadow-xl bg-neutral-950 text-white min-h-[380px] sm:min-h-[440px] flex items-center">
+      
+
+        <!-- Background Image -->
+        <img
+          src="https://ik.imagekit.io/nfctechnology/products/main-banner.webp"
+          alt="clothing rack Collection"
+          class="absolute inset-0 w-full h-full object-cover opacity-55"
+        />
+        
+        
+        <!-- Subtle Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent"></div>
+
+        <!-- Banner Content -->
+        <div class="relative z-10 w-full px-8 sm:px-14 py-12">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3.5 py-1 mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] bg-white/15 backdrop-blur-sm rounded-full">
+              Season 2026 Collection
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.1] mb-4">
+              Architectural Objects for Modern Living.
+            </h1>
+            <p class="text-sm sm:text-base text-neutral-300 leading-relaxed mb-8 max-w-lg">
+              Discover our curated catalog of sculptural lighting, hand-thrown ceramics, and minimalist acoustic essentials designed to endure.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#catalog"
+                onclick="navigateToSection('catalog')"
+                class="inline-flex items-center gap-2 bg-white text-black px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] rounded-full hover:bg-neutral-200 transition-colors"
+              >
+                Explore Catalog
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a
+                href="#about"
+                onclick="navigateToSection('about')"
+                class="inline-flex items-center gap-2 border border-white/40 text-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] rounded-full hover:bg-white/10 transition-colors"
+              >
+                Our Story
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+<!-- =================================================================== -->
+<!-- 4 CATEGORIES SECTION (4 Image Cards with Bottom Overlay)          -->
+<!-- =================================================================== -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pb-14 scroll-mt-16">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-2">
+        Browse by Category
+      </span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950">
+        Shop the Collections
+      </h2>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <!-- Category Card 1: Lighting -->
+    <button
+      type="button"
+      onclick="setCategoryFilter('Lighting'); navigateToSection('catalog');"
+      class="category-card group relative overflow-hidden border border-neutral-200 bg-neutral-900 aspect-[3/4] text-left focus:outline-none"
+    >
+      <img
+        src="https://ik.imagekit.io/nfctechnology/products/vertical-cover.webp"
+        alt="Lighting Collection"
+        loading="lazy"
+        onerror="this.src='https://placehold.co/600x800/111111/ffffff?text=Lighting'"
+        class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+      />
+      <!-- Bottom Gradient Overlay to Highlight Text -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-300 mb-1">
+          03 Objects
+        </p>
+        <h3 class="font-display text-base sm:text-lg font-bold text-white tracking-tight">
+          Lighting
+        </h3>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 group-hover:text-white transition-colors">
+          Explore
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </span>
+      </div>
+    </button>
+
+    <!-- Category Card 2: Ceramics -->
+    <button
+      type="button"
+      onclick="setCategoryFilter('Ceramics'); navigateToSection('catalog');"
+      class="category-card group relative overflow-hidden border border-neutral-200 bg-neutral-900 aspect-[3/4] text-left focus:outline-none"
+    >
+      <img
+        src="https://ik.imagekit.io/nfctechnology/products/vertical-cover.webp"
+        alt="Ceramics Collection"
+        loading="lazy"
+        onerror="this.src='https://placehold.co/600x800/111111/ffffff?text=Ceramics'"
+        class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-300 mb-1">
+          03 Objects
+        </p>
+        <h3 class="font-display text-base sm:text-lg font-bold text-white tracking-tight">
+          Ceramics
+        </h3>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 group-hover:text-white transition-colors">
+          Explore
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </span>
+      </div>
+    </button>
+
+    <!-- Category Card 3: Audio & Tech -->
+    <button
+      type="button"
+      onclick="setCategoryFilter('Audio & Tech'); navigateToSection('catalog');"
+      class="category-card group relative overflow-hidden border border-neutral-200 bg-neutral-900 aspect-[3/4] text-left focus:outline-none"
+    >
+      <img
+        src="https://ik.imagekit.io/nfctechnology/products/vertical-cover.webp"
+        alt="Audio and Tech Collection"
+        loading="lazy"
+        onerror="this.src='https://placehold.co/600x800/111111/ffffff?text=Audio+%26+Tech'"
+        class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-300 mb-1">
+          03 Objects
+        </p>
+        <h3 class="font-display text-base sm:text-lg font-bold text-white tracking-tight">
+          Audio &amp; Tech
+        </h3>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 group-hover:text-white transition-colors">
+          Explore
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </span>
+      </div>
+    </button>
+
+    <!-- Category Card 4: Accessories -->
+    <button
+      type="button"
+      onclick="setCategoryFilter('Accessories'); navigateToSection('catalog');"
+      class="category-card group relative overflow-hidden border border-neutral-200 bg-neutral-900 aspect-[3/4] text-left focus:outline-none"
+    >
+      <img
+        src="https://ik.imagekit.io/nfctechnology/products/vertical-cover.webp"
+        alt="Accessories Collection"
+        loading="lazy"
+        onerror="this.src='https://placehold.co/600x800/111111/ffffff?text=Accessories'"
+        class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-300 mb-1">
+          03 Objects
+        </p>
+        <h3 class="font-display text-base sm:text-lg font-bold text-white tracking-tight">
+          Accessories
+        </h3>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 group-hover:text-white transition-colors">
+          Explore
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </span>
+      </div>
+    </button>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+    <!-- =================================================================== -->
+    <!-- 5. PRODUCT CATALOG GRID (12 Straight-Corner Cards, Light Border)    -->
+    <!-- =================================================================== -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 scroll-mt-16">
+      <!-- Catalog Header & Category Filters -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-2">
+            Curated Selection
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950">
+            Featured Products
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-cat="All"
+            onclick="setCategoryFilter('All')"
+            class="cat-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-black bg-black text-white transition-colors"
+          >
+            All (12)
+          </button>
+          <button
+            type="button"
+            data-cat="Lighting"
+            onclick="setCategoryFilter('Lighting')"
+            class="cat-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-neutral-300 text-neutral-700 hover:border-black transition-colors"
+          >
+            Lighting
+          </button>
+          <button
+            type="button"
+            data-cat="Ceramics"
+            onclick="setCategoryFilter('Ceramics')"
+            class="cat-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-neutral-300 text-neutral-700 hover:border-black transition-colors"
+          >
+            Ceramics
+          </button>
+          <button
+            type="button"
+            data-cat="Audio & Tech"
+            onclick="setCategoryFilter('Audio & Tech')"
+            class="cat-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-neutral-300 text-neutral-700 hover:border-black transition-colors"
+          >
+            Audio & Tech
+          </button>
+          <button
+            type="button"
+            data-cat="Accessories"
+            onclick="setCategoryFilter('Accessories')"
+            class="cat-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-neutral-300 text-neutral-700 hover:border-black transition-colors"
+          >
+            Accessories
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Search Indicator Banner -->
+      <div
+        id="activeSearchBanner"
+        class="hidden mb-6 px-4 py-3 bg-neutral-100 border border-neutral-200 flex items-center justify-between text-xs sm:text-sm"
+      >
+        <span class="text-neutral-700">
+          Filtering results for <strong id="activeSearchTerm" class="text-black"></strong>
+        </span>
+        <button
+          type="button"
+          onclick="clearSearch()"
+          class="font-semibold text-black underline underline-offset-4 hover:text-neutral-600"
+        >
+          Clear Search
+        </button>
+      </div>
+
+      <!-- 12-Product Responsive Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated dynamically by renderProducts() -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptySearchState" class="hidden py-20 text-center border border-neutral-200 bg-neutral-50">
+        <p class="font-display text-lg font-semibold text-neutral-900 mb-2">No matching products found</p>
+        <p class="text-sm text-neutral-500 mb-6">Try adjusting your search term or selecting a different category.</p>
+        <button
+          type="button"
+          onclick="clearSearch(); setCategoryFilter('All');"
+          class="px-6 py-2.5 bg-black text-white text-xs font-semibold uppercase tracking-widest hover:bg-neutral-800 transition-colors"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =================================================================== -->
+    <!-- 5. ABOUT US SECTION (2-Column: Text Left + 1:1 Image Right)         -->
+    <!-- =================================================================== -->
+    <section id="about" class="bg-neutral-50 border-t border-neutral-200 py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Left Column: About Us Text -->
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
+              About Atelier Noir
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 leading-tight mb-6">
+              Crafted with Restraint. Built for Everyday Rituals.
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-5">
+              Founded in Santo Domingo, Atelier Noir brings together industrial designers, ceramicists, and acoustic engineers who share a commitment to honest materials and quiet form. Every piece in our catalog is produced in small batches using anodized aluminum, volcanic stoneware, full-grain leather, and natural wool felt.
+            </p>
+            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-8">
+              We believe the objects that surround you should bring calm clarity to your space—combining architectural precision with tactile warmth that ages gracefully over decades.
+            </p>
+
+            <!-- Studio Highlights -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-neutral-200">
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-neutral-950">12+</p>
+                <p class="text-xs text-neutral-500 mt-1">Signature Objects</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-neutral-950">100%</p>
+                <p class="text-xs text-neutral-500 mt-1">Small-Batch Craft</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-neutral-950">5 Yr</p>
+                <p class="text-xs text-neutral-500 mt-1">Studio Warranty</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 1:1 Aspect Ratio Image -->
+          <div class="w-full">
+            <div class="aspect-square w-full overflow-hidden bg-neutral-200">
+              <img
+                src="https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917"
+                alt="Atelier Noir Design Studio Interior"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x800/e5e5e5/111111?text=Atelier+Noir+Studio'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =================================================================== -->
+    <!-- 6. MAP & CONTACT SECTION (1/3 Contact Card + 2/3 Map, Zero Gap)     -->
+    <!-- =================================================================== -->
+    <!-- Unified Split Grid: 1/3 Contact Card (Left) + 2/3 Interactive Map (Right), Zero Gap, Same Height -->
+<section id="location" class="w-full scroll-mt-16 py-8 sm:py-12">
+  <div id="contact"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-0 items-stretch w-full shadow-lg">
+
+      <!-- Left Container (1/3 Width on Desktop): Solid Architectural Contact Card -->
+      <div class="lg:col-span-1 bg-[#111111] text-white px-8 sm:px-12 py-14 lg:py-16 flex flex-col justify-center">
+        <div class="max-w-md mx-auto lg:mx-0 w-full">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
+            Visit Our Flagship
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3">
+            Atelier Noir Boutique
+          </h2>
+          <p class="text-sm text-neutral-400 leading-relaxed mb-8">
+            Experience our lighting, ceramics, and objects in person at our Santo Domingo showroom.
+          </p>
+
+          <div class="space-y-5 text-sm text-neutral-200">
+            <!-- Address -->
+            <div class="flex items-start gap-3.5">
+              <span class="w-9 h-9 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-0.5">Address</p>
+                <p class="leading-relaxed">Av. Winston Churchill 104, Piantini<br />Santo Domingo 10127, DR</p>
+              </div>
+            </div>
+
+            <!-- Opening Hours -->
+            <div class="flex items-start gap-3.5">
+              <span class="w-9 h-9 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-0.5">Hours</p>
+                <p class="leading-relaxed">Mon – Sat: 10:00 AM – 8:00 PM<br />Sunday: 11:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex items-center gap-3.5">
+              <span class="w-9 h-9 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-0.5">Phone</p>
+                <a href="tel:+18095550194" class="hover:text-white underline-offset-4 hover:underline font-medium">+1 (809) 555-0194</a>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-center gap-3.5">
+              <span class="w-9 h-9 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-0.5">Email</p>
+                <a href="mailto:concierge@ateliernoir.com" class="hover:text-white underline-offset-4 hover:underline font-medium">concierge@ateliernoir.com</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a
+              href="https://maps.google.com/?q=Av.+Winston+Churchill,+Santo+Domingo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-white text-black text-xs font-semibold uppercase tracking-widest py-3.5 px-5 hover:bg-neutral-200 transition-colors"
+            >
+              Directions
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+            <a
+              href="mailto:concierge@ateliernoir.com"
+              class="inline-flex items-center justify-center border border-neutral-600 text-white text-xs font-semibold uppercase tracking-widest py-3.5 px-5 hover:border-white hover:bg-white/10 transition-colors"
+            >
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Container (2/3 Width on Desktop): Dedicated Interactive Google Map -->
+      <div class="lg:col-span-2 w-full h-[420px] lg:h-auto lg:min-h-[540px] bg-neutral-100">
+        <iframe
+          title="Atelier Noir Flagship Boutique Interactive Map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.426486048436!2d-69.94127892405292!3d18.46432117088802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ea5620a1b5f7a3d%3A0x6c6b8e3e1b9a2b0!2sAv.%20Winston%20Churchill%2C%20Santo%20Domingo!5e0!3m2!1sen!2sdo!4v1700000000000!5m2!1sen!2sdo"
+          class="w-full h-full border-0 block pointer-events-auto"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+  </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE PRODUCT DETAIL PAGE VIEW (Opens when clicking a card)     -->
+  <!-- ===================================================================== -->
+  <section id="productDetailView" class="hidden pt-24 pb-20 min-h-screen bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Back Button -->
+      <button
+        type="button"
+        onclick="showCatalogView()"
+        class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600 hover:text-black mb-8 transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Back to Catalog
+      </button>
+
+      <!-- Product Detail 2-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <!-- Left: Large Product Image with Top-Right Badge -->
+        <div class="relative bg-neutral-100 border border-neutral-200 aspect-[4/4] overflow-hidden">
+          <img id="detailImage" src="" alt="" class="w-full h-full object-cover" />
+          <span
+            id="detailBadge"
+            class="absolute top-4 right-0 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+          ></span>
+        </div>
+
+        <!-- Right: Product Info, Variants, Quantity, Add to Cart -->
+        <div class="flex flex-col">
+          <p id="detailCategory" class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 mb-2"></p>
+          <h1 id="detailName" class="font-display text-3xl sm:text-4xl font-bold text-neutral-950 tracking-tight mb-3"></h1>
+          <p id="detailPrice" class="text-2xl font-semibold text-neutral-900 mb-6"></p>
+
+          <p id="detailDescription" class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-8"></p>
+
+          <!-- Variant Selector -->
+          <div class="mb-6">
+            <label class="block text-xs font-semibold uppercase tracking-widest text-neutral-700 mb-3">
+              Select Finish / Edition
+            </label>
+            <div id="detailVariants" class="flex flex-wrap gap-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Quantity Selector + Add to Cart -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+            <div class="inline-flex items-center justify-between border border-neutral-300 h-12 px-2 w-full sm:w-36">
+              <button type="button" onclick="adjustDetailQty(-1)" class="w-9 h-9 flex items-center justify-center text-lg hover:bg-neutral-100">−</button>
+              <span id="detailQty" class="text-sm font-semibold">1</span>
+              <button type="button" onclick="adjustDetailQty(1)" class="w-9 h-9 flex items-center justify-center text-lg hover:bg-neutral-100">+</button>
+            </div>
+
+            <button
+              type="button"
+              onclick="addCurrentProductToCart()"
+              class="flex-1 h-12 bg-black text-white text-xs font-semibold uppercase tracking-[0.18em] hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2"
+            >
+              Add to Cart
+            </button>
+          </div>
+
+          <!-- Specifications / Highlights -->
+          <div class="border-t border-neutral-200 pt-6">
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-900 mb-3">Specifications & Craft</h3>
+            <ul id="detailSpecs" class="space-y-2 text-sm text-neutral-600 list-disc list-inside">
+              <!-- Populated dynamically -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER SECTION (Solid Black Background #000000)                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-black text-white border-t border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-neutral-800">
+        <!-- Brand Mark -->
+        <div class="text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+  <img
+    src="https://ik.imagekit.io/nfctechnology/widcart/logo-widcart.png"
+    alt="Widcart"
+    class="h-10 w-auto"
+    loading="eager"
+  />
+</div>
+          <p class="text-xs text-neutral-400 max-w-xs">
+            Curated architectural objects and timeless essentials for modern spaces.
+          </p>
+        </div>
+
+        <!-- Social Media Icons in Circle Shape -->
+        <div class="flex items-center gap-3">
+          <!-- Instagram -->
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full border border-neutral-700 bg-neutral-900 hover:bg-white hover:text-black hover:border-white flex items-center justify-center transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full border border-neutral-700 bg-neutral-900 hover:bg-white hover:text-black hover:border-white flex items-center justify-center transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+          </a>
+          <!-- X / Twitter -->
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-10 h-10 rounded-full border border-neutral-700 bg-neutral-900 hover:bg-white hover:text-black hover:border-white flex items-center justify-center transition-all">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-neutral-700 bg-neutral-900 hover:bg-white hover:text-black hover:border-white flex items-center justify-center transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Policy Links & Signature -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-white transition-colors">Privacy Policy</button>
+          <button type="button" onclick="openPolicyModal('terms')" class="hover:text-white transition-colors">Terms & Conditions</button>
+          <button type="button" onclick="openPolicyModal('shipping')" class="hover:text-white transition-colors">Shipping & Returns</button>
+          <button type="button" onclick="openPolicyModal('cookies')" class="hover:text-white transition-colors">Cookie Policy</button>
+        </div>
+
+        <p class="text-neutral-400">
+          Powered by <span class="text-white font-semibold tracking-wide">Bebell Digital Solutions</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER CART DRAWER                                                -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-[960] hidden bg-black/50 backdrop-blur-xs drawer-backdrop" onclick="if(event.target === this) closeCartDrawer()">
+    <aside id="cartDrawerPanel" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col translate-x-full drawer-panel">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between">
+        <h2 class="font-display text-lg font-bold text-black">Shopping Bag (<span id="drawerCartCount">1</span>)</h2>
+        <button type="button" onclick="closeCartDrawer()" aria-label="Close Cart" class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-6 py-5 border-t border-neutral-200 bg-neutral-50">
+        <div class="flex items-center justify-between text-sm mb-1.5">
+          <span class="text-neutral-600">Subtotal</span>
+          <span id="cartSubtotal" class="font-bold text-base text-black">$0.00</span>
+        </div>
+        <p class="text-xs text-neutral-500 mb-4">Complimentary shipping on orders over $150.</p>
+        <button
+          type="button"
+          onclick="handleDemoCheckout()"
+          class="w-full py-3.5 bg-black text-white text-xs font-semibold uppercase tracking-[0.18em] hover:bg-neutral-800 transition-colors"
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- POLICY MODAL (Privacy, Terms, Shipping, Cookies)                      -->
+  <!-- ===================================================================== -->
+  <div id="policyModal" class="fixed inset-0 z-[970] hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closePolicyModal()">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-neutral-200">
+      <div class="flex items-center justify-between border-b border-neutral-200 pb-4 mb-4">
+        <h3 id="policyModalTitle" class="font-display text-lg font-bold text-black"></h3>
+        <button type="button" onclick="closePolicyModal()" aria-label="Close Policy" class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="policyModalBody" class="text-sm text-neutral-600 leading-relaxed space-y-3 max-h-[60vh] overflow-y-auto"></div>
+      <div class="mt-6 text-right">
+        <button type="button" onclick="closePolicyModal()" class="px-5 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-neutral-800">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[990] hidden bg-black text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl border border-neutral-800">
+    Added to bag
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. 12 DEMO PRODUCTS DATASET
+    // -----------------------------------------------------------------------
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Solis Matte Table Lamp",
+        category: "Lighting",
+        label: "NEW",
+        labelStyle: "bg-black text-white",
+        price: 185.00,
+        shortDesc: "Sculptural anodized aluminum lamp with warm dimmable LED diffuser.",
+        fullDesc: "Engineered with a weighted matte-black aluminum base and hand-blown opal glass dome, the Solis Table Lamp casts a soft, glare-free ambient glow suited for desks, nightstands, and reading corners.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Matte Black", "Brushed Silver", "Warm Sand"],
+        specs: ["2700K Warm LED (10W, 50,000 hrs)", "Touch-sensitive 3-step dimmer", "Height: 34 cm • Diameter: 22 cm", "2m braided textile cord"]
+      },
+      {
+        id: 2,
+        name: "Kuro Stoneware Vase",
+        category: "Ceramics",
+        label: "BESTSELLER",
+        labelStyle: "bg-neutral-900 text-white",
+        price: 78.00,
+        shortDesc: "Hand-thrown volcanic clay vessel with raw unglazed exterior.",
+        fullDesc: "Each Kuro Vase is wheel-thrown in small batches using iron-rich stoneware clay. The exterior retains a subtle mineral grit while the interior is glazed waterproof for fresh botanicals.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Obsidian", "Chalk White", "Raw Clay"],
+        specs: ["100% hand-thrown stoneware", "Waterproof interior clear glaze", "Height: 26 cm • Weight: 1.4 kg", "Signed by the studio potter"]
+      },
+      {
+        id: 3,
+        name: "Monolith Wireless Speaker",
+        category: "Audio & Tech",
+        label: "LIMITED",
+        labelStyle: "bg-brandBlue text-white",
+        price: 320.00,
+        shortDesc: "Precision-milled acoustic enclosure with 360° studio-grade sound.",
+        fullDesc: "Designed to disappear into refined interiors while delivering rich, room-filling acoustics. Features dual custom woofers, Bluetooth 5.3, AirPlay 2, and a 24-hour rechargeable battery.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Graphite", "Anodized Mist"],
+        specs: ["Dual 30W Class-D amplifiers", "Bluetooth 5.3 & USB-C DAC", "Up to 24 hours playback", "CNC-milled aluminum housing"]
+      },
+      {
+        id: 4,
+        name: "Noma Espresso Cup Set",
+        category: "Ceramics",
+        label: "NEW",
+        labelStyle: "bg-black text-white",
+        price: 64.00,
+        shortDesc: "Set of two double-walled porcelain espresso cups with saucers.",
+        fullDesc: "Crafted for the morning espresso ritual, the Noma set features a satin-matte outer finish and heat-retaining walls that keep crema intact while remaining cool to the touch.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Ivory / Charcoal", "Pure Matte White"],
+        specs: ["Set of 2 cups (90 ml) + 2 saucers", "High-fired fine porcelain", "Dishwasher & microwave safe", "Gift-ready minimalist box"]
+      },
+      {
+        id: 5,
+        name: "Arc Minimalist Desk Clock",
+        category: "Accessories",
+        label: "-20%",
+        labelStyle: "bg-red-600 text-white",
+        price: 96.00,
+        originalPrice: 120.00,
+        shortDesc: "Silent sweep quartz movement housed in brushed steel.",
+        fullDesc: "A calm, screen-free timepiece for your workspace or bedside. Built with a whisper-quiet Japanese sweep movement and high-contrast minimalist hands.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Brushed Steel", "Matte Noir"],
+        specs: ["Silent continuous sweep movement", "Solid stainless steel case", "Diameter: 11 cm", "1x AA battery included"]
+      },
+      {
+        id: 6,
+        name: "Vesper Pendant Light",
+        category: "Lighting",
+        label: "LIMITED",
+        labelStyle: "bg-brandBlue text-white",
+        price: 245.00,
+        shortDesc: "Architectural spun-metal pendant with warm brass interior.",
+        fullDesc: "Suspended above dining tables or kitchen islands, the Vesper Pendant directs a warm downward pool of light enhanced by its subtle brushed-brass inner reflector.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Noir / Brass", "Chalk / Brass"],
+        specs: ["E26/E27 LED bulb included", "Adjustable 1.8m fabric suspension", "Diameter: 36 cm", "Hardwired ceiling canopy"]
+      },
+      {
+        id: 7,
+        name: "Aura Ceramic Diffuser",
+        category: "Ceramics",
+        label: "BESTSELLER",
+        labelStyle: "bg-neutral-900 text-white",
+        price: 112.00,
+        originalPrice: 135.00,
+        shortDesc: "Ultrasonic essential oil diffuser with matte porcelain sleeve.",
+        fullDesc: "Discreetly scents living spaces with a fine cool mist. Features 3-hour continuous and 7-hour intermittent modes with automatic shut-off.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Stone Gray", "Matte Black", "Terracotta"],
+        specs: ["Covers up to 500 sq ft", "Whisper-quiet ultrasonic mist", "100 ml BPA-free reservoir", "Auto safety shut-off"]
+      },
+      {
+        id: 8,
+        name: "Kanso Leather Valet Tray",
+        category: "Accessories",
+        label: "NEW",
+        labelStyle: "bg-black text-white",
+        price: 88.00,
+        shortDesc: "Vegetable-tanned full-grain leather catchall for daily essentials.",
+        fullDesc: "Keep keys, watches, and eyewear neatly organized. Molded from thick Italian vegetable-tanned leather with burnished edges that develop a rich patina over time.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Espresso", "Jet Black", "Cognac"],
+        specs: ["100% full-grain Italian leather", "Hand-burnished edges", "Dimensions: 22 x 16 x 3.5 cm", "Suede-lined base"]
+      },
+      {
+        id: 9,
+        name: "Studio Over-Ear Headphones",
+        category: "Audio & Tech",
+        label: "SALE",
+        labelStyle: "bg-red-600 text-white",
+        price: 279.00,
+        originalPrice: 349.00,
+        shortDesc: "Active noise-canceling headphones with memory-foam lambskin earcups.",
+        fullDesc: "Tuned for balanced, natural clarity with adaptive active noise cancellation and 40-hour battery life. Folds flat into its included minimalist travel case.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Matte Black", "Titanium Gray"],
+        specs: ["Adaptive ANC + Transparency Mode", "40mm custom neodymium drivers", "40-hour battery • USB-C fast charge", "Hard-shell travel case included"]
+      },
+      {
+        id: 10,
+        name: "Lumen Portable Lantern",
+        category: "Lighting",
+        label: "BESTSELLER",
+        labelStyle: "bg-neutral-900 text-white",
+        price: 142.00,
+        shortDesc: "Cordless indoor/outdoor rechargeable LED lantern with handle.",
+        fullDesc: "Move warm candlelight-inspired illumination from dining room to terrace effortlessly. Weather-resistant construction with stepless rotary dimming.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Charcoal", "Bronze"],
+        specs: ["IP44 weather-resistant", "Up to 18 hours per USB-C charge", "2200K warm candle glow", "Height: 24 cm"]
+      },
+      {
+        id: 11,
+        name: "Tactile Desk Mat — Wool Felt",
+        category: "Accessories",
+        label: "NEW",
+        labelStyle: "bg-black text-white",
+        price: 58.00,
+        shortDesc: "Merino wool felt desk pad for acoustic dampening and warmth.",
+        fullDesc: "Defines your workspace with natural 4mm German Merino wool felt. Softens wrist contact, dampens keyboard acoustics, and protects fine wood surfaces.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Anthracite", "Heather Gray"],
+        specs: ["100% Merino wool felt (4mm)", "Dimensions: 80 x 35 cm", "Anti-slip natural latex backing", "Water-repellent finish"]
+      },
+      {
+        id: 12,
+        name: "Dock 01 Wireless Charger",
+        category: "Audio & Tech",
+        label: "-20%",
+        labelStyle: "bg-red-600 text-white",
+        price: 118.00,
+        originalPrice: 148.00,
+        shortDesc: "Weighted concrete and anodized aluminum 15W MagSafe charging pad.",
+        fullDesc: "Hand-cast architectural concrete paired with a precision-machined aluminum charging ring. Stays firmly anchored for effortless one-handed pickup.",
+        image: "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        variants: ["Raw Concrete", "Charcoal Concrete"],
+        specs: ["15W Qi2 / MagSafe fast charging", "Hand-cast architectural concrete", "Includes 1.5m braided USB-C cable", "Micro-suction non-slip base"]
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. STATE MANAGEMENT (Initialize Cart with 1 Item for "1" Badge)
+    // -----------------------------------------------------------------------
+    let cart = [
+      {
+        productId: 1,
+        variant: "Matte Black",
+        qty: 1
+      }
+    ];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let currentDetailProduct = null;
+    let currentDetailVariant = "";
+    let currentDetailQty = 1;
+
+    // -----------------------------------------------------------------------
+    // 3. RENDER PRODUCT GRID
+    // -----------------------------------------------------------------------
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const emptyState = document.getElementById("emptySearchState");
+      const activeSearchBanner = document.getElementById("activeSearchBanner");
+      const activeSearchTerm = document.getElementById("activeSearchTerm");
+      const searchStatusText = document.getElementById("searchStatusText");
+
+      if (!grid || !emptyState) return;
+
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.shortDesc.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.label.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      // Update search banners
+      if (q) {
+        if (activeSearchBanner) activeSearchBanner.classList.remove("hidden");
+        if (activeSearchTerm) activeSearchTerm.textContent = `"${searchQuery}" (${filtered.length} found)`;
+        if (searchStatusText) searchStatusText.textContent = `Found ${filtered.length} matching product${filtered.length === 1 ? "" : "s"}`;
+      } else {
+        if (activeSearchBanner) activeSearchBanner.classList.add("hidden");
+        if (searchStatusText) searchStatusText.textContent = `Showing all ${PRODUCTS.length} products`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered
+        .map(
+          (product) => `
+        <article
+          onclick="openProductPage(${product.id})"
+          class="product-card group cursor-pointer flex flex-col justify-between overflow-hidden"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter') openProductPage(${product.id})"
+        >
+          <div>
+            <!-- Product Image with Top-Right Label Badge -->
+            <div class="relative aspect-[4/4] bg-neutral-100 overflow-hidden">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/600x600/f3f4f6/111111?text=${encodeURIComponent(product.name)}'"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 right-0 px-3 py-1 text-[10px] font-bold uppercase tracking-widest ${product.labelStyle}">
+                ${product.label}
+              </span>
+            </div>
+
+            <!-- Product Text Content -->
+            <div class="p-4 sm:p-5">
+              <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-1">${product.category}</p>
+              <h3 class="font-display text-base font-semibold text-neutral-950 group-hover:underline underline-offset-4 mb-1.5">
+                ${product.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-500 line-clamp-2 leading-relaxed">
+                ${product.shortDesc}
+              </p>
+            </div>
+          </div>
+
+          <!-- Price Footer -->
+          <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between border-t border-neutral-100">
+            <div class="flex items-baseline gap-2">
+              <span class="text-base font-bold text-neutral-950">$${product.price.toFixed(2)}</span>
+              ${
+                product.originalPrice
+                  ? `<span class="text-xs font-medium text-neutral-400 line-through">$${product.originalPrice.toFixed(2)}</span>`
+                  : ""
+              }
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 group-hover:text-black transition-colors">
+              View Details →
+            </span>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CATEGORY & SEARCH FILTERING
+    // -----------------------------------------------------------------------
+    function setCategoryFilter(category) {
+      activeCategory = category;
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        if (btn.dataset.cat === category) {
+          btn.classList.add("bg-black", "text-white", "border-black");
+          btn.classList.remove("text-neutral-700", "border-neutral-300");
+        } else {
+          btn.classList.remove("bg-black", "text-white", "border-black");
+          btn.classList.add("text-neutral-700", "border-neutral-300");
+        }
+      });
+      renderProducts();
+    }
+
+    function openSearchOverlay() {
+      const overlay = document.getElementById("searchOverlay");
+      overlay.classList.remove("hidden");
+      setTimeout(() => {
+        document.getElementById("searchInput").focus();
+      }, 50);
+    }
+
+    function closeSearchOverlay() {
+      document.getElementById("searchOverlay").classList.add("hidden");
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val;
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !val.trim());
+      if (!document.getElementById("productDetailView").classList.contains("hidden")) {
+        showCatalogView();
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderProducts();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. INTERACTIVE PRODUCT DETAIL PAGE VIEW
+    // -----------------------------------------------------------------------
+    function openProductPage(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      currentDetailProduct = product;
+      currentDetailVariant = product.variants[0];
+      currentDetailQty = 1;
+
+      const imgEl = document.getElementById("detailImage");
+      imgEl.src = product.image;
+      imgEl.alt = product.name;
+      imgEl.onerror = () => {
+        imgEl.src = `https://placehold.co/800x800/f3f4f6/111111?text=${encodeURIComponent(product.name)}`;
+      };
+
+      const badgeEl = document.getElementById("detailBadge");
+      badgeEl.textContent = product.label;
+      badgeEl.className = `absolute top-4 right-0 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest ${product.labelStyle}`;
+
+      document.getElementById("detailCategory").textContent = product.category;
+      document.getElementById("detailName").textContent = product.name;
+      document.getElementById("detailPrice").innerHTML = product.originalPrice
+        ? `$${product.price.toFixed(2)} <span class="text-base font-normal text-neutral-400 line-through ml-2">$${product.originalPrice.toFixed(2)}</span>`
+        : `$${product.price.toFixed(2)}`;
+      document.getElementById("detailDescription").textContent = product.fullDesc;
+      document.getElementById("detailQty").textContent = currentDetailQty;
+
+      renderDetailVariants();
+
+      document.getElementById("detailSpecs").innerHTML = product.specs
+        .map((s) => `<li>${s}</li>`)
+        .join("");
+
+      document.getElementById("catalogMainView").classList.add("hidden");
+      document.getElementById("productDetailView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderDetailVariants() {
+      const container = document.getElementById("detailVariants");
+      container.innerHTML = currentDetailProduct.variants
+        .map((v) => {
+          const isSelected = v === currentDetailVariant;
+          return `
+            <button
+              type="button"
+              onclick="selectDetailVariant('${v.replace(/'/g, "\\'")}')"
+              class="px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors ${
+                isSelected
+                  ? "border-black bg-black text-white"
+                  : "border-neutral-300 text-neutral-700 hover:border-black"
+              }"
+            >
+              ${v}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function selectDetailVariant(variant) {
+      currentDetailVariant = variant;
+      renderDetailVariants();
+    }
+
+    function adjustDetailQty(delta) {
+      currentDetailQty = Math.max(1, currentDetailQty + delta);
+      document.getElementById("detailQty").textContent = currentDetailQty;
+    }
+
+    function showCatalogView() {
+      document.getElementById("productDetailView").classList.add("hidden");
+      document.getElementById("catalogMainView").classList.remove("hidden");
+    }
+
+    function navigateToSection(sectionId) {
+      showCatalogView();
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 40);
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. SHOPPING CART DRAWER & LIVE BADGE
+    // -----------------------------------------------------------------------
+    function addCurrentProductToCart() {
+      if (!currentDetailProduct) return;
+
+      const existing = cart.find(
+        (item) =>
+          item.productId === currentDetailProduct.id &&
+          item.variant === currentDetailVariant
+      );
+
+      if (existing) {
+        existing.qty += currentDetailQty;
+      } else {
+        cart.push({
+          productId: currentDetailProduct.id,
+          variant: currentDetailVariant,
+          qty: currentDetailQty
+        });
+      }
+
+      updateCartUI();
+      showToast(`Added "${currentDetailProduct.name}" to bag`);
+    }
+
+    function updateCartItemQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById("cartBadgeCount");
+      badge.textContent = totalItems;
+      badge.style.display = totalItems > 0 ? "flex" : "none";
+
+      document.getElementById("drawerCartCount").textContent = totalItems;
+
+      const container = document.getElementById("cartItemsContainer");
+      const subtotalEl = document.getElementById("cartSubtotal");
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center">
+            <p class="text-sm font-medium text-neutral-900 mb-1">Your shopping bag is empty</p>
+            <p class="text-xs text-neutral-500">Explore our 12 curated pieces to get started.</p>
+          </div>
+        `;
+        subtotalEl.textContent = "$0.00";
+        return;
+      }
+
+      let subtotal = 0;
+
+      container.innerHTML = cart
+        .map((item, idx) => {
+          const product = PRODUCTS.find((p) => p.id === item.productId);
+          if (!product) return "";
+          const lineTotal = product.price * item.qty;
+          subtotal += lineTotal;
+
+          return `
+            <div class="flex gap-4 pb-5 border-b border-neutral-100">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.src='https://placehold.co/120x120/f3f4f6/111111?text=Item'"
+                class="w-20 h-20 object-cover bg-neutral-100 border border-neutral-200 shrink-0"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-sm font-semibold text-neutral-950 truncate">${product.name}</h4>
+                  <button type="button" onclick="removeCartItem(${idx})" class="text-xs text-neutral-400 hover:text-black" aria-label="Remove item">✕</button>
+                </div>
+                <p class="text-xs text-neutral-500 mt-0.5">${item.variant}</p>
+                <div class="flex items-center justify-between mt-3">
+                  <div class="inline-flex items-center border border-neutral-200">
+                    <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 text-xs hover:bg-neutral-100">−</button>
+                    <span class="px-2.5 text-xs font-semibold">${item.qty}</span>
+                    <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 text-xs hover:bg-neutral-100">+</button>
+                  </div>
+                  <span class="text-sm font-bold text-neutral-950">$${lineTotal.toFixed(2)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    }
+
+    function openCartDrawer() {
+      const backdrop = document.getElementById("cartDrawerBackdrop");
+      const panel = document.getElementById("cartDrawerPanel");
+      backdrop.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        panel.classList.remove("translate-x-full");
+      });
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById("cartDrawerBackdrop");
+      const panel = document.getElementById("cartDrawerPanel");
+      panel.classList.add("translate-x-full");
+      setTimeout(() => {
+        backdrop.classList.add("hidden");
+      }, 280);
+    }
+
+    function handleDemoCheckout() {
+      if (cart.length === 0) {
+        showToast("Your bag is empty.");
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      closeCartDrawer();
+      showToast("Thank you! Your demo order has been placed.");
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. POLICY MODAL, MOBILE MENU & TOAST
+    // -----------------------------------------------------------------------
+    const POLICIES = {
+      privacy: {
+        title: "Privacy Policy",
+        body: `<p>Atelier Noir respects your privacy. We collect only the information necessary to process orders, deliver customer support, and improve your browsing experience.</p><p>We never sell or lease personal data to third parties. All payment transactions are encrypted using industry-standard TLS protocols.</p>`
+      },
+      terms: {
+        title: "Terms & Conditions",
+        body: `<p>By accessing and placing an order with Atelier Noir, you confirm agreement with our terms of service. All products are crafted in small batches and subject to availability.</p><p>Prices are listed in USD and may be updated without prior notice.</p>`
+      },
+      shipping: {
+        title: "Shipping & Returns",
+        body: `<p>Orders ship within 1–2 business days from our Santo Domingo studio. Complimentary standard shipping applies on orders over $150.</p><p>Unused items in original packaging may be returned within 30 days of delivery for a full refund or studio credit.</p>`
+      },
+      cookies: {
+        title: "Cookie Policy",
+        body: `<p>We use essential cookies to keep your shopping bag active and remember your preferences. You can manage or disable cookies at any time through your browser settings.</p>`
+      }
+    };
+
+    function openPolicyModal(key) {
+      const policy = POLICIES[key];
+      if (!policy) return;
+      document.getElementById("policyModalTitle").textContent = policy.title;
+      document.getElementById("policyModalBody").innerHTML = policy.body;
+      document.getElementById("policyModal").classList.remove("hidden");
+    }
+
+    function closePolicyModal() {
+      document.getElementById("policyModal").classList.add("hidden");
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById("mobileMenu");
+      if (typeof forceState === "boolean") {
+        menu.classList.toggle("hidden", !forceState);
+      } else {
+        menu.classList.toggle("hidden");
+      }
+    }
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => toggleMobileMenu());
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("toast-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("toast-visible");
+      }, 2800);
+    }
+
+    // Close overlays on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSearchOverlay();
+        closeCartDrawer();
+        closePolicyModal();
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 8. INITIALIZE ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
