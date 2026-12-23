@@ -1,1 +1,300 @@
 
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Product Pages — Atelier Noir</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/x-icon" href="https://ik.imagekit.io/nfctechnology/widcart/widcart-3d.png?updatedAt=1797926477205">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: { brandBlue: '#1473c6' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    .product-card {
+      border-radius: 0 !important;
+      border: 1px solid #e5e5e5;
+      background-color: #ffffff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .product-card:hover {
+      border-color: #b5b5b5;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+    .product-card img {
+      border-radius: 0 !important;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Mini color dots on card preview (just decorative preview of the demo) */
+    .preview-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP BANNER (same as main page)                                        -->
+  <!-- ===================================================================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
+    <div class="relative overflow-hidden border-0 shadow-xl bg-neutral-950 text-white min-h-[380px] sm:min-h-[440px] flex items-center">
+      <img
+        src="https://ik.imagekit.io/nfctechnology/products/main-banner.webp"
+        alt="clothing rack Collection"
+        class="absolute inset-0 w-full h-full object-cover opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent"></div>
+
+      <div class="relative z-10 w-full px-8 sm:px-14 py-12">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3.5 py-1 mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] bg-white/15 backdrop-blur-sm rounded-full">
+            Season 2026 Collection
+          </span>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.1] mb-4">
+            Architectural Objects for Modern Living.
+          </h1>
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed mb-8 max-w-lg">
+            Discover our curated catalog of sculptural lighting, hand-thrown ceramics, and minimalist acoustic essentials designed to endure.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#demo-products"
+              class="inline-flex items-center gap-2 bg-white text-black px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] rounded-full hover:bg-neutral-200 transition-colors"
+            >
+              View Demo Products
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3 DEMO PRODUCT CARDS                                                  -->
+  <!-- ===================================================================== -->
+  <section id="demo-products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 scroll-mt-16">
+    <div class="mb-10">
+      <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-2">
+        Interactive Product Page Demos
+      </span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950">
+        Choose a Product Page Variant
+      </h2>
+      <p class="text-sm text-neutral-500 mt-3 max-w-xl">
+        Each card opens a standalone product detail page demonstrating a different option type: color swatches, clothing sizes, or shoe sizes.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+
+
+      
+      <!-- Card 1: Color Variants -->
+      <a
+        href="/color-variants.html"
+        class="product-card group cursor-pointer flex flex-col justify-between overflow-hidden no-underline"
+      >
+        <div>
+          <div class="relative aspect-[4/4] bg-neutral-100 overflow-hidden">
+            <img
+              src="https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917"
+              alt="Solis Matte Table Lamp"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x600/f3f4f6/111111?text=Solis+Table+Lamp'"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3 right-0 px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-black text-white">
+              NEW
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5">
+            <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-1">Lighting</p>
+            <h3 class="font-display text-base font-semibold text-neutral-950 group-hover:underline underline-offset-4 mb-1.5">
+              Solis Matte Table Lamp
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-500 line-clamp-2 leading-relaxed mb-4">
+              Sculptural anodized aluminum lamp with warm dimmable LED diffuser.
+            </p>
+
+            <!-- Demo option preview -->
+            <div class="flex items-center gap-2 pt-3 border-t border-neutral-100">
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">Demo:</span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="preview-dot" style="background:#1a1a1a"></span>
+                <span class="preview-dot" style="background:#b8bcc2"></span>
+                <span class="preview-dot" style="background:#d8c3a5"></span>
+              </span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 ml-auto">Color Variants</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between border-t border-neutral-100">
+          <span class="text-base font-bold text-neutral-950">$185.00</span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 group-hover:text-black transition-colors">
+            View Demo →
+          </span>
+        </div>
+      </a>
+
+
+
+
+
+
+
+
+
+      
+      <!-- Card 2: Clothing Sizes -->
+      <a
+        href="/product-clothing.html"
+        class="product-card group cursor-pointer flex flex-col justify-between overflow-hidden no-underline"
+      >
+        <div>
+          <div class="relative aspect-[4/4] bg-neutral-100 overflow-hidden">
+            <img
+              src="https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917"
+              alt="Atelier Heavyweight Tee"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x600/f3f4f6/111111?text=Atelier+Tee'"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3 right-0 px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-black text-white">
+              NEW
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5">
+            <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-1">Apparel</p>
+            <h3 class="font-display text-base font-semibold text-neutral-950 group-hover:underline underline-offset-4 mb-1.5">
+              Atelier Heavyweight Tee
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-500 line-clamp-2 leading-relaxed mb-4">
+              280 gsm organic cotton boxy tee with garment-dyed finish.
+            </p>
+
+            <!-- Demo option preview -->
+            <div class="flex items-center gap-2 pt-3 border-t border-neutral-100">
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">Demo:</span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="preview-dot" style="background:#ece6da"></span>
+                <span class="preview-dot" style="background:#1b1b1b"></span>
+                <span class="preview-dot" style="background:#5c5f3f"></span>
+                <span class="preview-dot" style="background:#9b3b2f"></span>
+              </span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 ml-auto">Clothing Sizes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between border-t border-neutral-100">
+          <span class="text-base font-bold text-neutral-950">$68.00</span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 group-hover:text-black transition-colors">
+            View Demo →
+          </span>
+        </div>
+      </a>
+
+
+
+
+
+
+
+
+
+      
+      <!-- Card 3: Shoe Sizes -->
+      <a
+        href="/product-shoe.html"
+        class="product-card group cursor-pointer flex flex-col justify-between overflow-hidden no-underline"
+      >
+        <div>
+          <div class="relative aspect-[4/4] bg-neutral-100 overflow-hidden">
+            <img
+              src="https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917"
+              alt="Kanso Runner — Leather"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x600/f3f4f6/111111?text=Kanso+Runner'"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3 right-0 px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-neutral-900 text-white">
+              BESTSELLER
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5">
+            <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-1">Apparel</p>
+            <h3 class="font-display text-base font-semibold text-neutral-950 group-hover:underline underline-offset-4 mb-1.5">
+              Kanso Runner — Leather
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-500 line-clamp-2 leading-relaxed mb-4">
+              Minimalist full-grain leather sneaker on a natural rubber sole.
+            </p>
+
+            <!-- Demo option preview -->
+            <div class="flex items-center gap-2 pt-3 border-t border-neutral-100">
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">Demo:</span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="preview-dot" style="background:#f4f2ec"></span>
+                <span class="preview-dot" style="background:#151515"></span>
+                <span class="preview-dot" style="background:#cbb594"></span>
+              </span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 ml-auto">Shoe Sizes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between border-t border-neutral-100">
+          <span class="text-base font-bold text-neutral-950">$215.00</span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 group-hover:text-black transition-colors">
+            View Demo →
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</body>
+</html>
