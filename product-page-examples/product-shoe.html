@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanso Runner — Leather — Atelier Noir</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/x-icon" href="https://ik.imagekit.io/nfctechnology/widcart/widcart-3d.png?updatedAt=1797926477205">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: { brandBlue: '#1473c6' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    .gallery-thumb {
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+      opacity: 0.65;
+    }
+    .gallery-thumb:hover { opacity: 1; }
+    .gallery-thumb.active { border-color: #111111 !important; opacity: 1; }
+
+    .color-swatch {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      padding: 3px;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .color-swatch:hover {
+      transform: scale(1.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    .color-swatch.selected {
+      border-color: #111111;
+      box-shadow: 0 0 0 2px #ffffff inset, 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .color-swatch-inner {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .size-pill {
+      min-width: 48px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid #d4d4d4;
+      color: #404040;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .size-pill:hover { border-color: #111111; }
+    .size-pill.selected {
+      background-color: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-visible { animation: slideUpFade 0.25s ease forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+  <main class="pt-10 pb-20 min-h-screen bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <!-- Left: Gallery -->
+        <div>
+          <div class="relative bg-neutral-100 border border-neutral-200 aspect-[4/4] overflow-hidden">
+            <img id="detailImage" src="" alt="" class="w-full h-full object-cover transition-opacity duration-200" />
+            <span id="detailBadge" class="absolute top-4 right-0 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"></span>
+          </div>
+          <div id="detailThumbnails" class="grid grid-cols-5 gap-2.5 mt-3"></div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="flex flex-col">
+          <p id="detailCategory" class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 mb-2"></p>
+          <h1 id="detailName" class="font-display text-3xl sm:text-4xl font-bold text-neutral-950 tracking-tight mb-3"></h1>
+          <p id="detailPrice" class="text-2xl font-semibold text-neutral-900 mb-6"></p>
+          <p id="detailDescription" class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-8"></p>
+
+          <!-- Color Swatches -->
+          <div id="detailColorSection" class="mb-6 hidden">
+            <div class="flex items-baseline justify-between mb-3">
+              <label class="text-xs font-semibold uppercase tracking-widest text-neutral-700">Colour</label>
+              <span id="detailColorLabel" class="text-xs font-medium text-neutral-700"></span>
+            </div>
+            <div id="detailColors" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+          <!-- Shoe Sizes -->
+          <div id="detailShoeSizeSection" class="mb-6 hidden">
+            <div class="flex items-baseline justify-between mb-3">
+              <label class="text-xs font-semibold uppercase tracking-widest text-neutral-700">Shoe Size (EU)</label>
+              <button type="button" class="text-[11px] text-neutral-500 underline underline-offset-2 hover:text-black">Size Guide</button>
+            </div>
+            <div id="detailShoeSizes" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Quantity + Add to Cart -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+            <div class="inline-flex items-center justify-between border border-neutral-300 h-12 px-2 w-full sm:w-36">
+              <button type="button" onclick="adjustDetailQty(-1)" class="w-9 h-9 flex items-center justify-center text-lg hover:bg-neutral-100">−</button>
+              <span id="detailQty" class="text-sm font-semibold">1</span>
+              <button type="button" onclick="adjustDetailQty(1)" class="w-9 h-9 flex items-center justify-center text-lg hover:bg-neutral-100">+</button>
+            </div>
+            <button type="button" onclick="addCurrentProductToCart()" class="flex-1 h-12 bg-black text-white text-xs font-semibold uppercase tracking-[0.18em] hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="border-t border-neutral-200 pt-6">
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-900 mb-3">Specifications &amp; Craft</h3>
+            <ul id="detailSpecs" class="space-y-2 text-sm text-neutral-600 list-disc list-inside"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[990] hidden bg-black text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl border border-neutral-800">
+    Added to bag
+  </div>
+
+  <script>
+    const PRODUCT = {
+      id: 14,
+      name: "Kanso Runner — Leather",
+      category: "Apparel",
+      label: "BESTSELLER",
+      labelStyle: "bg-neutral-900 text-white",
+      price: 215.00,
+      fullDesc: "A stripped-back everyday runner built on a cupsole of natural rubber. The upper uses supple full-grain Italian leather, while a cork footbed molds to your foot over time.",
+      images: [
+        "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917",
+        "https://ik.imagekit.io/nfctechnology/products/Mini%20Market%20Demo%20Products.webp?updatedAt=1797916465917"
+      ],
+      colors: [
+        { name: "White / Gum", hex: "#f4f2ec" },
+        { name: "All Black", hex: "#151515" },
+        { name: "Sand / Gum", hex: "#cbb594" }
+      ],
+      shoeSizes: ["38", "39", "40", "41", "42", "43", "44", "45"],
+      specs: [
+        "Full-grain Italian leather upper",
+        "Natural rubber cupsole",
+        "Removable cork footbed",
+        "Fits true to size"
+      ]
+    };
+
+    let currentDetailSelection = {};
+    let currentDetailQty = 1;
+    let currentDetailImages = [];
+    let currentDetailImageIndex = 0;
+
+    function init() {
+      currentDetailSelection = {};
+      if (PRODUCT.colors && PRODUCT.colors.length) {
+        currentDetailSelection.color = PRODUCT.colors[0].name;
+      }
+      if (PRODUCT.shoeSizes && PRODUCT.shoeSizes.length) {
+        currentDetailSelection.shoeSize = PRODUCT.shoeSizes[0];
+      }
+
+      currentDetailImages = PRODUCT.images;
+      currentDetailImageIndex = 0;
+
+      const imgEl = document.getElementById("detailImage");
+      imgEl.src = PRODUCT.images[0];
+      imgEl.alt = PRODUCT.name;
+      imgEl.onerror = () => {
+        imgEl.src = `https://placehold.co/800x800/f3f4f6/111111?text=${encodeURIComponent(PRODUCT.name)}`;
+      };
+
+      renderDetailThumbnails();
+
+      const badgeEl = document.getElementById("detailBadge");
+      badgeEl.textContent = PRODUCT.label;
+      badgeEl.className = `absolute top-4 right-0 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest ${PRODUCT.labelStyle}`;
+
+      document.getElementById("detailCategory").textContent = PRODUCT.category;
+      document.getElementById("detailName").textContent = PRODUCT.name;
+      document.getElementById("detailPrice").innerHTML = PRODUCT.originalPrice
+        ? `$${PRODUCT.price.toFixed(2)} <span class="text-base font-normal text-neutral-400 line-through ml-2">$${PRODUCT.originalPrice.toFixed(2)}</span>`
+        : `$${PRODUCT.price.toFixed(2)}`;
+      document.getElementById("detailDescription").textContent = PRODUCT.fullDesc;
+      document.getElementById("detailQty").textContent = currentDetailQty;
+
+      renderDetailOptions();
+
+      document.getElementById("detailSpecs").innerHTML = PRODUCT.specs
+        .map((s) => `<li>${s}</li>`)
+        .join("");
+    }
+
+    function renderDetailThumbnails() {
+      const container = document.getElementById("detailThumbnails");
+      if (!container) return;
+      container.innerHTML = currentDetailImages
+        .map((src, idx) => {
+          const active = idx === currentDetailImageIndex;
+          return `
+            <button type="button" onclick="selectDetailImage(${idx})"
+              class="gallery-thumb ${active ? "active" : ""} aspect-square bg-neutral-100 border border-neutral-200 overflow-hidden focus:outline-none"
+              aria-label="View image ${idx + 1}">
+              <img src="${src}" alt="" class="w-full h-full object-cover pointer-events-none"
+                onerror="this.src='https://placehold.co/300x300/f3f4f6/111111?text=${idx + 1}'" />
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function selectDetailImage(idx) {
+      if (idx < 0 || idx >= currentDetailImages.length) return;
+      currentDetailImageIndex = idx;
+      const imgEl = document.getElementById("detailImage");
+      imgEl.style.opacity = "0";
+      setTimeout(() => {
+        imgEl.src = currentDetailImages[idx];
+        imgEl.style.opacity = "1";
+      }, 120);
+      renderDetailThumbnails();
+    }
+
+    function renderDetailOptions() {
+      // Color swatches
+      const colorSection = document.getElementById("detailColorSection");
+      const colorsEl = document.getElementById("detailColors");
+      const colorLabel = document.getElementById("detailColorLabel");
+
+      if (PRODUCT.colors && PRODUCT.colors.length) {
+        colorSection.classList.remove("hidden");
+        colorLabel.textContent = currentDetailSelection.color || "";
+        colorsEl.innerHTML = PRODUCT.colors
+          .map((c) => {
+            const selected = currentDetailSelection.color === c.name;
+            return `
+              <button type="button" title="${c.name}" aria-label="${c.name}" aria-pressed="${selected}"
+                onclick="selectDetailOption('color', '${c.name.replace(/'/g, "\\'")}')"
+                class="color-swatch ${selected ? "selected" : ""}">
+                <span class="color-swatch-inner" style="background-color:${c.hex}"></span>
+              </button>
+            `;
+          })
+          .join("");
+      } else {
+        colorSection.classList.add("hidden");
+      }
+
+      // Shoe sizes
+      const shoeSection = document.getElementById("detailShoeSizeSection");
+      const shoeEl = document.getElementById("detailShoeSizes");
+
+      if (PRODUCT.shoeSizes && PRODUCT.shoeSizes.length) {
+        shoeSection.classList.remove("hidden");
+        shoeEl.innerHTML = PRODUCT.shoeSizes
+          .map((sz) => {
+            const selected = currentDetailSelection.shoeSize === sz;
+            return `
+              <button type="button" onclick="selectDetailOption('shoeSize', '${sz}')"
+                class="size-pill ${selected ? "selected" : ""}" aria-pressed="${selected}">
+                ${sz}
+              </button>
+            `;
+          })
+          .join("");
+      } else {
+        shoeSection.classList.add("hidden");
+      }
+    }
+
+    function selectDetailOption(type, value) {
+      currentDetailSelection[type] = value;
+      renderDetailOptions();
+    }
+
+    function adjustDetailQty(delta) {
+      currentDetailQty = Math.max(1, currentDetailQty + delta);
+      document.getElementById("detailQty").textContent = currentDetailQty;
+    }
+
+    function addCurrentProductToCart() {
+      const label = Object.keys(currentDetailSelection)
+        .map((k) => `${k}: ${currentDetailSelection[k]}`)
+        .join(" · ");
+      showToast(`Added ${PRODUCT.name}${label ? " — " + label : ""} (x${currentDetailQty})`);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("toast-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("toast-visible");
+      }, 2800);
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
