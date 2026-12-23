@@ -1,4 +1,7 @@
 
+<img src="https://ik.imagekit.io/nfctechnology/widcart/banners/Macbook-Air-bebell-digital-solutions.github.io%20(1).webp" alt="Atelier Noir — Product Page Presets" width="100%" />
+
+
 # Atelier Noir — Product Page Presets (Demo Section)
 
 This folder contains a standalone **product page demo section** for the Atelier Noir catalog. It provides a landing page that links to three individual product detail pages, each demonstrating a different type of product option:
