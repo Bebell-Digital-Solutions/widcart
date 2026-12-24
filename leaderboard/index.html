@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global E-commerce Leaderboard</title>
+<style>
+:root{
+  --bg:#f8f8f9;
+  --surface:#fff;
+  --ink:#17191f;
+  --muted:#777d89;
+  --line:#eceef2;
+  --accent:#fe5602;
+  --accent-soft:#fff0e8;
+  --green:#159765;
+  --red:#d85b63;
+  --shadow:0 12px 34px rgba(27,31,44,.06);
+  --radius:18px;
+}
+
+
+*{
+box-sizing:border-box
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+
+button,select,input{
+font:inherit
+}
+
+
+.page{
+width:min(1200px,calc(100% - 40px));
+margin:38px auto 64px
+}
+
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:24px;
+margin-bottom:24px
+}
+
+
+
+.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:0 0 8px}
+
+
+
+h1{font-size:clamp(27px,4vw,38px);line-height:1.12;letter-spacing:-.04em;margin:0;font-weight:800}
+
+
+
+.subtitle{margin:9px 0 0;color:var(--muted);font-size:14px}
+
+
+.live-pill{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:8px 12px;
+border:1px solid #e7e8ed;
+background:#fff;
+border-radius:999px;
+color:#535966;
+font-size:12px;
+font-weight:700;
+white-space:nowrap
+}
+
+
+
+.live-dot{
+width:7px;
+height:7px;
+background:#20b47a;
+border-radius:50%;
+box-shadow:0 0 0 4px #e7f7ef
+}
+
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
+margin-bottom:20px
+}
+
+
+.metric{
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:var(--radius);
+padding:19px 21px;
+box-shadow:var(--shadow)
+}
+
+
+.metric-label{
+display:block;
+color:var(--muted);
+font-size:12px;
+font-weight:650;
+margin-bottom:7px
+}
+
+
+.metric-value{
+font-size:27px;
+font-weight:800;
+letter-spacing:-.04em
+}
+
+
+.metric-note{
+color:#8b909a;
+font-size:11px;
+margin-left:8px;
+font-weight:500;
+letter-spacing:0
+}
+
+
+
+.panel{
+background: var(--surface);
+border:1px solid var(--line);
+border-radius:var(--radius);
+box-shadow:var(--shadow)
+}
+
+
+.podium-panel{
+padding:16px 20px 12px;
+margin-bottom:20px;
+overflow:hidden
+}
+
+
+.section-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:16px;
+margin:0 2px 5px
+}
+
+
+.section-top h2{
+font-size:15px;
+margin:0;
+font-weight:750;
+letter-spacing:-.02em
+}
+
+
+
+.section-top span{
+font-size:11px;
+color:var(--muted)
+}
+
+
+.podium-image{
+display:block;
+width:100%;
+max-height:390px;
+object-fit:contain;
+object-position:center
+}
+
+
+
+.chart-panel{
+padding:20px 22px;
+margin-bottom:20px
+}
+
+
+
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+
+
+.panel-heading h2{font-size:15px;margin:0;font-weight:750}
+
+
+.panel-heading p{
+font-size:12px;
+color:var(--muted);
+margin:4px 0 0}
+
+
+.chart-total{
+font-size:12px;
+color:var(--muted)
+}
+
+
+
+.chart-total strong{
+color:var(--ink);
+font-size:15px
+}
+
+
+.chart{
+height:120px;
+display:flex;
+align-items:flex-end;
+gap:12px;padding:0 4px 22px;
+border-bottom:1px solid var(--line)
+}
+
+
+
+.bar-wrap{
+height:100%;
+flex:1;
+display:flex;
+align-items:flex-end;
+position:relative
+}
+
+
+.bar{
+width:100%;
+min-height:5px;
+border-radius:7px 7px 2px 2px;
+background:linear-gradient(180deg,#fff0e8,#fe5602);
+transition:height .25s ease
+}
+
+
+.bar-label{
+position:absolute;
+top:calc(100% + 7px);left:50%;
+transform:translateX(-50%);
+font-size:10px;
+color:#9297a1;
+white-space:nowrap
+}
+
+
+.controls{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:14px;
+padding:17px 19px;
+border-bottom:1px solid var(--line)
+}
+
+
+.tabs{
+display:flex;
+gap:5px;
+background:#f4f4f7;
+border-radius:11px;
+padding:4px
+}
+
+
+.tab{
+border:0;
+background:transparent;
+color:#777d89;
+padding:9px 13px;
+border-radius:8px;
+font-size:12px;
+font-weight:700;
+cursor:pointer;
+transition:.2s
+}
+
+
+.tab.active{
+background:#fff;
+color:var(--accent);
+box-shadow:0 2px 7px rgba(20,20,40,.08)
+}
+
+
+.select-wrap{
+display:flex;
+align-items:center;
+gap:9px;
+color:var(--muted);
+font-size:12px;
+font-weight:650
+}
+
+
+select{
+border:1px solid var(--line);
+background:#fff;
+border-radius:9px;
+padding:9px 30px 9px 11px;
+color:#30343d;
+font-size:12px;
+outline:none;
+cursor:pointer
+}
+
+.table-panel{
+overflow:hidden}
+
+.table-head,.store-row{
+display:grid;grid-template-columns:76px minmax(180px,1.7fr) minmax(130px,1fr) minmax(90px,.7fr) minmax(100px,.8fr);align-items:center;gap:12px;padding:14px 22px}
+
+
+
+.table-head{
+background:#fcfcfd;
+color:#9095a0;text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:800;border-bottom:1px solid var(--line)}
+
+
+.store-row{border-bottom:1px solid #f0f1f4;min-height:73px;transition:background .15s}
+
+
+.store-row:last-child{border-bottom:0}
+
+
+.store-row:hover{background:#fcfbff}
+
+
+.rank{font-size:13px;font-weight:800;color:#858b96}
+
+
+
+.rank.top{color:var(--accent)}
+
+
+.store-cell{display:flex;align-items:center;gap:12px;min-width:0}
+
+
+.store-avatar{
+width:37px;
+height:37px;
+border-radius:11px;
+background:#f8f8f9;
+color:#fe5602;
+display:grid;
+place-items:center;
+font-size:12px;
+font-weight:850;
+flex:none}
+
+
+
+.store-name{
+font-weight:750;
+font-size:13px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis
+}
+
+
+.store-category{
+font-size:11px;color:#9297a1;
+margin-top:2px}
+
+
+.score-cell strong{
+font-size:13px;
+font-weight:800}
+
+
+
+.score-track{
+height:5px;
+background:#f0eff5;
+border-radius:99px;
+margin-top:7px;
+overflow:hidden
+}
+
+
+.score-fill{
+height:100%;
+background:#fe5602;
+border-radius:99px
+}
+
+
+.orders{
+font-size:13px;
+font-weight:700
+}
+
+
+.growth{
+font-size:12px;
+font-weight:800;
+color:var(--green)
+}
+
+
+.growth.negative{
+color:var(--red)
+}
+
+
+.empty{
+padding:38px 20px;
+text-align:center;
+color:var(--muted);
+font-size:13px
+}
+
+
+.footer{
+display:flex;
+justify-content:space-between;
+gap:12px;
+color:#a0a4ad;
+font-size:11px;
+padding:16px 3px
+}
+
+
+@media(max-width:700px){
+ .page{width:min(100% - 24px,1200px);margin:24px auto 40px}
+ .header{align-items:flex-start}.live-pill{font-size:0;padding:10px}.live-dot{width:8px;height:8px}
+ .metrics{gap:9px}.metric{padding:15px}.metric-value{font-size:23px}
+ .podium-panel{padding:12px 10px 7px}.podium-image{min-height:160px}
+ .controls{align-items:flex-start;flex-direction:column}.tabs{width:100%}.tab{flex:1;padding:9px 5px}
+ .select-wrap{width:100%;justify-content:space-between}select{flex:1;max-width:190px}
+ .table-head,.store-row{grid-template-columns:38px minmax(130px,1fr) 90px 65px;gap:8px;padding:13px 11px}
+ .table-head .col-growth,.store-row .growth{display:none}
+ .table-head{font-size:9px}.store-avatar{width:32px;height:32px}.store-name{font-size:12px}
+ .score-cell strong,.orders{
+ font-size:12px}.footer{
+ flex-direction:column
+ }
+}
+
+
+@media(max-width:390px){
+ .table-head,.store-row{
+ grid-template-columns:30px minmax(110px,1fr) 78px 55px;
+ gap:6px;
+ padding-left:8px;
+ padding-right:8px
+ }
+ 
+ 
+ .store-category{
+ display:none}.rank{font-size:11px}
+}
+
+
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="header">
+    <div>
+      <p class="eyebrow">Store performance</p>
+      <h1>Global E-commerce Leaderboard</h1>
+      <p class="subtitle">Discover the stores setting the pace.</p>
+    </div>
+    <div class="live-pill"><span class="live-dot"></span> DEMO DATA</div>
+  </header>
+
+  <section class="metrics" aria-label="Leaderboard summary">
+    <div class="metric"><span class="metric-label">Active Stores</span><span class="metric-value" id="totalStores">0</span><span class="metric-note">in this period</span></div>
+    <div class="metric"><span class="metric-label">Combined Orders</span><span class="metric-value" id="totalOrdersValue">0</span><span class="metric-note">orders processed</span></div>
+  </section>
+  
+  
+
+  <section class="panel podium-panel">
+  
+    <div class="section-top">
+    <h2>Top performers</h2>
+    <span>Recognizing this period's leaders</span>
+    </div>
+    
+    <img class="podium-image" src="https://ik.imagekit.io/nfctechnology/widcart/banners/leaderboard-banner-2.webp" alt="Gold, silver and bronze winners podium with three medals">
+    
+  </section>
+  
+  
+
+  <section class="panel chart-panel">
+    <div class="panel-heading">
+      <div><h2>Leaderboard overview</h2><p>Performance score distribution across top stores</p>
+      </div>
+      
+      <div class="chart-total">
+      Top score <strong id="topScore">—</strong></div>
+    </div>
+    
+    <div class="chart" id="globalStatsContainer" aria-label="Performance score chart">
+    </div>
+  </section>
+
+
+
+
+
+  <section class="panel table-panel">
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="Sort leaderboard">
+        <button class="tab active" data-sort="performance" role="tab" aria-selected="true">By Performance</button>
+        <button class="tab" data-sort="orders" role="tab" aria-selected="false">By Orders</button>
+        <button class="tab" data-sort="growth" role="tab" aria-selected="false">By Growth</button>
+      </div>
+      <label class="select-wrap" for="timeFilter">Time period
+        <select id="timeFilter">
+          <option value="all">All Time</option>
+          <option value="month">This Month</option>
+          <option value="week">This Week</option>
+        </select>
+      </label>
+    </div>
+    <div class="table-head">
+      <div>Rank</div><div>Store</div><div>Performance Score</div><div>Orders</div><div class="col-growth">Growth</div>
+    </div>
+    <div id="leaderboardContent" class="table-content"></div>
+  </section>
+  
+  
+  <footer class="footer">
+  <span>Leaderboard preview · Sample store data</span>
+  
+  <span>Scores and metrics are illustrative</span>
+  </footer>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+const today = new Date();
+const daysAgo = n => { const d = new Date(today); d.setDate(d.getDate()-n); return d; };
+const stores = [
+ {name:"Northstar Outfitters",category:"Fashion & Apparel",score:98.6,orders:2840,growth:32.4,days:2,initials:"NO"},
+ {name:"Maison & Co.",category:"Home & Living",score:95.2,orders:2516,growth:27.8,days:4,initials:"MC"},
+ {name:"PureForm Beauty",category:"Beauty & Wellness",score:92.8,orders:2234,growth:24.1,days:1,initials:"PB"},
+ {name:"Urban Tech Supply",category:"Electronics",score:89.4,orders:1982,growth:18.6,days:8,initials:"UT"},
+ {name:"The Daily Pantry",category:"Food & Grocery",score:86.7,orders:1745,growth:16.2,days:12,initials:"DP"},
+ {name:"Atelier Leather",category:"Accessories",score:84.1,orders:1530,growth:14.9,days:5,initials:"AL"},
+ {name:"Peak Performance",category:"Sports & Outdoors",score:81.5,orders:1398,growth:11.3,days:19,initials:"PP"},
+ {name:"Little Nest Kids",category:"Kids & Baby",score:78.9,orders:1210,growth:8.7,days:3,initials:"LN"},
+ {name:"Cedar & Stone",category:"Furniture",score:75.3,orders:986,growth:6.2,days:25,initials:"CS"},
+ {name:"Pixel & Paper",category:"Art & Stationery",score:71.8,orders:742,growth:-2.4,days:6,initials:"PP"}
+].map(s=>({...s,date:daysAgo(s.days)}));
+
+let currentSort = "performance";
+const number = n => n.toLocaleString("en-US");
+function render(){
+ const period=document.getElementById("timeFilter").value;
+ const filtered=stores.filter(s=>{
+   const age=(today-s.date)/86400000;
+   return period==="all" || (period==="month" && age<=30) || (period==="week" && age<=7);
+ });
+ const sorted=[...filtered].sort((a,b)=>b[currentSort]-a[currentSort]);
+ document.getElementById("totalStores").textContent=number(filtered.length);
+ document.getElementById("totalOrdersValue").textContent=number(filtered.reduce((sum,s)=>sum+s.orders,0));
+ document.getElementById("topScore").textContent=sorted.length?sorted[0].score.toFixed(1):"—";
+ const chart=document.getElementById("globalStatsContainer");
+ chart.innerHTML="";
+ const chartData=[...sorted].sort((a,b)=>b.score-a.score).slice(0,8);
+ chartData.forEach(s=>{
+   const wrap=document.createElement("div");wrap.className="bar-wrap";
+   const bar=document.createElement("div");bar.className="bar";
+   bar.style.height=(s.score)+"%";bar.title=s.name+": "+s.score;
+   const label=document.createElement("span");label.className="bar-label";label.textContent=s.initials;
+   wrap.append(bar,label);chart.append(wrap);
+ });
+ const content=document.getElementById("leaderboardContent");
+ if(!sorted.length){content.innerHTML='<div class="empty">No stores found for this period.</div>';return;}
+ content.innerHTML=sorted.map((s,i)=>{
+   const growthClass=s.growth<0?"growth negative":"growth";
+   const growthText=(s.growth>0?"+":"")+s.growth.toFixed(1)+"%";
+   return `<div class="store-row">
+     <div class="rank ${i<3?"top":""}">#${i+1}</div>
+     <div class="store-cell"><div class="store-avatar">${s.initials}</div><div style="min-width:0"><div class="store-name">${s.name}</div><div class="store-category">${s.category}</div></div></div>
+     <div class="score-cell"><strong>${s.score.toFixed(1)}</strong><div class="score-track"><div class="score-fill" style="width:${s.score}%"></div></div></div>
+     <div class="orders">${number(s.orders)}</div>
+     <div class="${growthClass}">${growthText}</div>
+   </div>`;
+ }).join("");
+}
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+ currentSort=btn.dataset.sort;
+ document.querySelectorAll(".tab").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-selected",active?"true":"false");});
+ render();
+}));
+document.getElementById("timeFilter").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
