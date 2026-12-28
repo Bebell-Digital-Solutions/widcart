@@ -4,7 +4,7 @@
 
 # Consultorio Digital para Médicos
 
-<img src="https://ik.imagekit.io/htmllab/Widcart/Assets/login-page-banner.webp?updatedAt=1798496324954" alt="LegacyMD Banner" width="100%">
+<img src="https://ik.imagekit.io/htmllab/Widcart/Assets/main-banner.webp" alt="LegacyMD Banner" width="100%">
 
 ---
 
