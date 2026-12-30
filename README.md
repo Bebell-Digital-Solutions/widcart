@@ -8,10 +8,10 @@
 
 ---
 
-[![Hecho en RD](https://img.shields.io/badge/Hecho%20en-RD-blue?style=for-the-badge&logo=appveyor)](https://elnegocio.digital/consultorio-digital)
-[![Bebell Digital Solutions](https://img.shields.io/badge/Bebell-Digital%20Solutions-teal?style=for-the-badge)](https://bebell.digital)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com)
-[![GSAP](https://img.shields.io/badge/GSAP-Animations-green?style=for-the-badge)](https://greensock.com/gsap/)
+[![Hecho en RD](https://img.shields.io/badge/Hecho%20en-RD-orange?style=for-the-badge&logo=appveyor)](https://elnegocio.digital/consultorio-digital)
+[![Bebell Digital Solutions](https://img.shields.io/badge/Bebell-Digital%20Solutions-orange?style=for-the-badge)](https://bebell.digital)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-orange?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com)
+[![GSAP](https://img.shields.io/badge/GSAP-Animations-orange?style=for-the-badge)](https://greensock.com/gsap/)
 
 </div>
 
