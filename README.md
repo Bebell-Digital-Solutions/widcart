@@ -1,8 +1,8 @@
 <div align="center">
 
-![Logo](https://ik.imagekit.io/bebell/Bebell%20Digital%20Solutions/Consultorios%20Digitales/Icons/LegacyMD-logo-dark-sm.png)
+![Logo](https://ik.imagekit.io/htmllab/Widcart/branding/widcart-dark-logo3%20(1).webp)
 
-# Consultorio Digital para Médicos
+# Widcart - Widget Cart E-Commerce Solution
 
 <img src="https://ik.imagekit.io/htmllab/Widcart/Assets/main-banner.webp" alt="LegacyMD Banner" width="100%">
 
