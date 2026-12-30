@@ -1,6 +1,6 @@
 <div align="center">
 
-![Logo](https://ik.imagekit.io/htmllab/Widcart/branding/widcart-dark-logo3%20(1).webp)
+![Logo](https://ik.imagekit.io/htmllab/Widcart/branding/widcart-dark-logo3%20(1).webp?tr=w-200)
 
 # Widcart - Widget Cart E-Commerce Solution
 
