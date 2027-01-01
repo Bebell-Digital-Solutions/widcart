@@ -2,7 +2,7 @@
 
 ![Logo](https://ik.imagekit.io/htmllab/Widcart/branding/widcart-dark-logo3%20(1).webp?tr=w-300)
 
-# Widcart - Widget Cart E-Commerce Solution
+# Widget Cart E-Commerce Solution
 
 <img src="https://ik.imagekit.io/htmllab/Widcart/Assets/main-banner.webp" alt="LegacyMD Banner" width="100%">
 
